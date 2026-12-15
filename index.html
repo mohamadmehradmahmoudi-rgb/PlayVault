@@ -660,6 +660,54 @@ body.light .pv61-dock{background:rgba(255,255,255,.9)!important;border-color:rgb
 }
 </style>
 
+<style id="pv2771-motion-upgrade">
+/* V27.7.1 — soft falling light particles and restrained ambient motion */
+body{
+ background-size:190% 190%,190% 190%,190% 190%!important;
+ animation:pv2771-background-drift 34s ease-in-out infinite alternate!important;
+}
+@keyframes pv2771-background-drift{
+ 0%{background-position:0% 0%,100% 30%,50% 0%}
+ 50%{background-position:55% 40%,20% 65%,70% 50%}
+ 100%{background-position:100% 80%,0% 100%,20% 100%}
+}
+#pv253-particles{
+ display:block!important;position:fixed!important;inset:0!important;
+ width:100vw!important;height:100vh!important;z-index:0!important;
+ pointer-events:none!important;opacity:.72!important;
+}
+body.pv-perf-low #pv253-particles{opacity:.34!important}
+body.pv-perf-mid #pv253-particles{opacity:.54!important}
+body.pv-perf-high #pv253-particles{opacity:.78!important}
+body.pv25-motion-off #pv253-particles{display:none!important}
+body>.hero,.stats,.pv24-hero{
+ animation:pv2771-soft-breathe 9s ease-in-out infinite alternate;
+}
+@keyframes pv2771-soft-breathe{
+ 0%{box-shadow:0 12px 38px rgba(0,0,0,.17),inset 0 1px rgba(255,255,255,.035)}
+ 100%{box-shadow:0 18px 48px rgba(91,70,180,.14),inset 0 1px rgba(255,255,255,.075)}
+}
+.brand .logo{animation:pv2771-logo-pulse 5s ease-in-out infinite}
+@keyframes pv2771-logo-pulse{0%,100%{filter:saturate(1);transform:translateY(0)}50%{filter:saturate(1.25) brightness(1.12);transform:translateY(-2px)}}
+.pv-nav a>span,.pv61-dock-item>span{transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .28s ease}
+@media(hover:hover){.pv-nav a:hover>span,.pv61-dock-item:hover>span{transform:translateY(-3px) scale(1.09);filter:drop-shadow(0 5px 9px rgba(167,139,250,.35))}}
+.card,.pv254-card,.pv24-plan,.panel,.about,.download-list{
+ transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .4s ease,border-color .35s ease!important;
+}
+@media(hover:hover){
+ .card:hover,.pv254-card:hover,.pv24-plan:hover{transform:translateY(-5px) scale(1.008)!important}
+}
+.pv2645-bot-head,#pv2645-floatbot-toggle{transition:filter .3s ease,box-shadow .3s ease,transform .3s ease}
+#pv2645-floatbot-toggle{animation:pv2771-bot-glow 4.5s ease-in-out infinite}
+@keyframes pv2771-bot-glow{0%,100%{box-shadow:0 8px 25px rgba(0,0,0,.2),0 0 0 rgba(139,92,246,0)}50%{box-shadow:0 10px 32px rgba(0,0,0,.25),0 0 20px rgba(139,92,246,.18)}}
+body.light{background-size:190% 190%,190% 190%,190% 190%!important}
+@media(prefers-reduced-motion:reduce){
+ body{animation:none!important}
+ body>.hero,.stats,.pv24-hero,.brand .logo,#pv2645-floatbot-toggle{animation:none!important}
+ #pv253-particles{display:none!important}
+ .pv-nav a>span,.pv61-dock-item>span{transition:none!important}
+}
+</style>
 </head><body>
 <header class="top"><div class="brand"><span class="logo">PV</span><div><b>PlayVault</b><small>دنیای کشف بازی</small></div></div><button id="pvSidebarToggle" class="mini pv-sidebar-toggle" type="button" aria-label="جمع یا باز کردن منو" aria-expanded="true" onclick="pvToggleSidebar()">☰</button><nav class="pv-nav" id="pvSidebarNav"><a aria-label="لاگین" href="#login" onclick="showView('login')"><span>🔐</span><b>لاگین</b></a><a aria-label="کتابخانه" href="#catalog" onclick="showView('catalog')"><span>🎮</span><b>کتابخانه</b></a><a aria-label="حساب من" href="#profile" onclick="showView('profile')"><span>👤</span><b>حساب من</b></a><a aria-label="PlayVault Plus" href="#plus" onclick="showView('plus')"><span>✦</span><b>PlayVault Plus</b></a><a aria-label="اعلان‌ها" href="#notifications" onclick="showView('notifications')"><span>🔔</span><b>اعلان‌ها</b></a><a aria-label="انجمن" href="#community" onclick="showView('community')"><span>🌐</span><b>انجمن</b></a><a aria-label="بات تحلیل متن" href="#moderationBot" onclick="showView('moderationBot')"><span>🤖</span><b>بات تحلیل متن</b></a><a aria-label="پیام خصوصی" href="#dm" onclick="showView('dm')"><span>✉️</span><b>پیام خصوصی</b></a><a href="#pv23Admin" id="pvSidebarAdmin" class="hidden" onclick="showView('pv23Admin')"><span>🛡️</span><b>مدیریت</b></a><a aria-label="درباره" href="#about" onclick="showView('about')"><span>ℹ️</span><b>درباره</b></a></nav><div class="pv-language"><label for="pvLang">🌐 زبان</label><select id="pvLang" aria-label="Select language"><option value="fa">فارسی</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="zh-CN">中文</option></select></div><div class="pv-bell-wrap"><button id="pvBell" class="pv-bell" type="button" aria-label="اعلان‌ها" onclick="pv21ToggleBell()">🔔<span id="pvBellCount" class="pv-bell-count"></span></button><div id="pvBellPanel" class="pv-bell-panel hidden"><div class="pv-bell-head"><b>اعلان‌ها</b><button class="mini" onclick="showView('notifications');pv21ToggleBell(false)">مشاهده همه</button></div><div id="pvBellPreview"></div></div></div><div id="userbar"></div></header>
 <section class="hero"><div><p class="eyebrow">PLAY • EXPLORE • REVIEW</p><h1>بازی بعدی‌ات را<br><span>پیدا کن.</span></h1><p>کشف، بررسی و دنبال‌کردن بازی‌ها در یک کتابخانه.</p><div class="hero-actions"><a class="btn primary" href="#catalog">کشف بازی‌ها</a><button class="btn ghost" id="loginOpen" onclick="showView('login')">ورود / ثبت‌نام</button></div></div><div class="hero-art"><div class="orbit o1"></div><div class="orbit o2"></div><div class="floating">🎮</div><div class="art-label">YOUR NEXT<br>ADVENTURE</div></div></section>
@@ -1379,15 +1427,40 @@ async function pv246AdminLoginAnalytics(){const out=document.getElementById('pv2
 (function(){
  if(window.__pv253Init)return;window.__pv253Init=true;
  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const canvas=document.createElement('canvas');canvas.id='pv253-particles';document.body.prepend(canvas);
- let ctx=canvas.getContext('2d'),particles=[],w=0,h=0,raf=0;
- function resize(){w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight;const count=window.innerWidth<700?0:Math.min(30,Math.max(10,Math.floor(w*h/48000)));particles=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.24,vy:(Math.random()-.5)*.24,r:.6+Math.random()*1.7}))}
- function draw(){if(!ctx||document.body.classList.contains('pv25-motion-off')||reduced){ctx&&ctx.clearRect(0,0,w,h);return}ctx.clearRect(0,0,w,h);let accent=getComputedStyle(document.documentElement).getPropertyValue('--pv25-accent').trim()||'#a78bfa';particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=accent;ctx.globalAlpha=.42;ctx.fill()});ctx.globalAlpha=1;raf=requestAnimationFrame(draw)}
- resize();window.addEventListener('resize',resize,{passive:true});if(window.innerWidth>=700)draw();
+ const canvas=document.createElement('canvas');canvas.id='pv253-particles';canvas.setAttribute('aria-hidden','true');document.body.prepend(canvas);
+ let ctx=canvas.getContext('2d',{alpha:true}),particles=[],w=0,h=0,dpr=1,raf=0;
+ function resize(){
+  dpr=Math.min(window.devicePixelRatio||1,1.35);w=window.innerWidth;h=window.innerHeight;
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';
+  if(ctx)ctx.setTransform(dpr,0,0,dpr,0,0);
+  const mobile=w<700,low=document.body.classList.contains('pv-perf-low');
+  const count=mobile?(low?7:11):Math.min(38,Math.max(16,Math.floor(w*h/36000)));
+  particles=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,vy:.34+Math.random()*.72,vx:(Math.random()-.5)*.16,r:.75+Math.random()*1.9,alpha:.28+Math.random()*.48,phase:Math.random()*Math.PI*2,trail:2+Math.random()*5}));
+ }
+ function draw(){
+  if(!ctx)return;
+  if(document.hidden||document.body.classList.contains('pv25-motion-off')||reduced){ctx.clearRect(0,0,w,h);raf=0;return}
+  ctx.clearRect(0,0,w,h);
+  particles.forEach(p=>{
+   p.y+=p.vy;p.x+=p.vx+Math.sin(p.y*.012+p.phase)*.08;
+   if(p.y>h+12){p.y=-12;p.x=Math.random()*w}
+   if(p.x<-12)p.x=w+12;if(p.x>w+12)p.x=-12;
+   ctx.save();ctx.globalAlpha=p.alpha;
+   ctx.shadowColor='rgba(255,255,255,.95)';ctx.shadowBlur=9;
+   ctx.strokeStyle='rgba(255,255,255,.24)';ctx.lineWidth=p.r*.8;
+   ctx.beginPath();ctx.moveTo(p.x,p.y-p.trail);ctx.lineTo(p.x-p.vx*2,p.y);ctx.stroke();
+   ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+   ctx.restore();
+  });
+  raf=requestAnimationFrame(draw);
+ }
+ function start(){if(!reduced&&!document.hidden&&!document.body.classList.contains('pv25-motion-off')&&!raf)draw()}
+ function stop(){if(raf){cancelAnimationFrame(raf);raf=0}if(ctx)ctx.clearRect(0,0,w,h)}
+ resize();window.addEventListener('resize',resize,{passive:true});document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+ const motionObserver=new MutationObserver(()=>document.body.classList.contains('pv25-motion-off')?stop():start());motionObserver.observe(document.body,{attributes:true,attributeFilter:['class']});start();
  function reveal(){const targets=document.querySelectorAll('section,.card,.panel,.about,.download-list,.pv25-theme,.pv24-card-info,.pv246-metric');targets.forEach(el=>{if(el.closest('#pv253-particles')||el.classList.contains('pv253-visible')||el.classList.contains('pv253-reveal'))return;el.classList.add('pv253-reveal')});if(!('IntersectionObserver'in window)||reduced){targets.forEach(el=>el.classList.add('pv253-visible'));return}const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('pv253-visible');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -30px 0px'});targets.forEach(el=>{if(el.classList.contains('pv253-reveal'))io.observe(el)});}
  function ripple(e){const b=e.target.closest('button,.btn,.mini,.view-tab');if(!b||reduced||document.body.classList.contains('pv25-motion-off'))return;const rect=b.getBoundingClientRect(),size=Math.max(rect.width,rect.height);const r=document.createElement('span');r.className='pv253-ripple';r.style.width=r.style.height=size+'px';r.style.left=(e.clientX-rect.left-size/2)+'px';r.style.top=(e.clientY-rect.top-size/2)+'px';if(getComputedStyle(b).position==='static')b.style.position='relative';b.style.overflow='hidden';b.appendChild(r);setTimeout(()=>r.remove(),600)}
  if(window.matchMedia('(pointer:fine)').matches)document.addEventListener('click',ripple);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',reveal);else reveal();
- /* Dynamic content animation observer intentionally removed for responsiveness. */
  window.pv253RefreshAnimations=reveal;
 })();
 </script>
