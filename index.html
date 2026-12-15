@@ -1406,7 +1406,7 @@ body.pv-perf-high .pv254-preview-box,body.pv-perf-high #pv254Preview{backdrop-fi
  let score=(cores>=8?3:cores>=6?2:cores>=4?1:0)+(ram>=8?3:ram>=4?2:ram>=2?1:0)+(screenScore>=1.5?1:0);
  if(/iPhone/i.test(ua))score+=1; if(/Android/i.test(ua)&&cores<=4)score-=1;
  let inferred=score>=5?'high':score>=3?'mid':'low';
- if(/Xiaomi|Redmi|POCO/i.test(ua))inferred='low'; // Xiaomi/Redmi devices default to lightweight mode.
+ if(/Redmi 9|M2004J19C/i.test(ua)||( /Xiaomi|Redmi|POCO/i.test(ua)&&cores<=4&&(!ram||ram<=4)))inferred='low'; // Prioritize known entry-level devices, not every Xiaomi phone.
  // Short frame-pacing probe: supplements hardware hints, never identifies exact model with certainty.
  let frames=0,start=0,probeDone=false;function probe(t){if(!start)start=t;frames++;if(t-start<700){requestAnimationFrame(probe);return}probeDone=true;const fps=frames*1000/(t-start);if(fps<38&&inferred==='high')inferred='mid';if(fps<28)inferred='low';apply();}
  let adminFull=false;
@@ -2243,25 +2243,53 @@ body.light .top{background:rgba(255,255,255,.78)}
  load();
 })();
 </script>
-<!-- PlayVault V28.1.0: Redmi 9 first, lightweight 2D rendering -->
-<style id="pv2810-lightweight-ui">
-:root{--pv2810-shadow:none!important;}
-html{scroll-behavior:auto!important}
-body{font-family:Tahoma,Arial,sans-serif!important;background:var(--bg,#080b14)!important;background-image:none!important;background-attachment:scroll!important;perspective:none!important;letter-spacing:0!important}
-*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;text-shadow:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;transform-style:flat!important;will-change:auto!important}
-.hero{min-height:0!important;padding:28px 5%!important;border:0!important;border-radius:0!important;background:var(--panel,#111827)!important}
-.hero:before,.hero:after,.hero-art:before,.hero-art:after,.hero-art>.orbit,.pv79-particle-field,#pv253-particles,.pv80-webgl-canvas{display:none!important;content:none!important}
-.hero-art{min-height:120px!important;height:120px!important;overflow:hidden!important}
-.hero-art>.floating{font-size:64px!important;animation:none!important}
-.card,.panel,.stats,.about,.pro-banner,.pvbot-hero,.pv242-account-hero,.admin,.download-list{background:var(--panel,#111827)!important;border:1px solid var(--line,#253149)!important;border-radius:12px!important}
-.card:hover,.card:active,.btn:hover,.mini:hover,.view-tab:hover{transform:none!important}
-.card .cover,.cover{height:140px!important}
-.card .cover img{transform:none!important;filter:none!important}
-.top{background:var(--bg,#080b14)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-.stats{margin-left:4%!important;margin-right:4%!important}
-@media(max-width:600px){.hero{padding:22px 4%!important}.hero-art{display:none!important}.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.card .cover,.cover{height:112px!important}.card-body{padding:10px!important;gap:5px!important}.card h3{font-size:14px!important}.card p,.card .muted{font-size:12px!important}.card-actions{gap:5px!important;flex-wrap:wrap!important}.card-actions button{padding:8px 5px!important;font-size:11px!important}.top{padding:9px 3%!important}.stats{padding:10px!important;gap:8px!important}.stats strong{font-size:16px!important}}
+<!-- PlayVault V28.2.0: adaptive visual performance -->
+<style id="pv2810-adaptive-visuals">
+/* Preserve PlayVault's visual identity; scale effect cost by detected device tier. */
+body{perspective:none!important;background-attachment:scroll!important}
+.hero{border-radius:22px!important;overflow:hidden}
+.hero:before,.hero:after{pointer-events:none}
+.card,.panel,.stats,.about,.pro-banner,.pvbot-hero,.pv242-account-hero,.admin,.download-list{border-radius:15px}
+.hero-art>.orbit{transform-style:flat!important}
+.pv80-webgl-canvas{display:none!important}
+body.pv-perf-low{background-attachment:scroll!important}
+body.pv-perf-low .hero{border-radius:16px!important;box-shadow:0 5px 16px rgba(0,0,0,.18)!important}
+body.pv-perf-low .hero:before{opacity:.14!important;animation:none!important}
+body.pv-perf-low .hero:after{opacity:.35!important}
+body.pv-perf-low .hero-art>.orbit{animation:none!important;opacity:.28!important}
+body.pv-perf-low .hero-art>.floating{animation:pv2810-float 7s ease-in-out infinite!important;filter:none!important}
+body.pv-perf-low .card,body.pv-perf-low .panel,body.pv-perf-low .stats,body.pv-perf-low .about,body.pv-perf-low .pro-banner,body.pv-perf-low .admin,body.pv-perf-low .download-list{box-shadow:0 3px 12px rgba(0,0,0,.16)!important}
+body.pv-perf-low .card,body.pv-perf-low .btn,body.pv-perf-low .mini,body.pv-perf-low .view-tab{transition:transform .14s ease,border-color .14s ease,background-color .14s ease!important}
+body.pv-perf-low .card:hover,body.pv-perf-low .btn:hover,body.pv-perf-low .mini:hover{transform:translateY(-1px)!important}
+body.pv-perf-low .pv254-preview-box,body.pv-perf-low #pv254Preview{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.pv-perf-low #pv253-particles{opacity:.10!important}
+body.pv-perf-low .pv253-reveal{transition:opacity .2s ease,transform .2s ease!important;transform:translateY(4px)!important}
+body.pv-perf-mid .hero{box-shadow:0 12px 32px rgba(0,0,0,.22)!important}
+body.pv-perf-mid .hero:before{opacity:.3!important}
+body.pv-perf-mid .card,body.pv-perf-mid .panel,body.pv-perf-mid .stats{box-shadow:0 8px 24px rgba(0,0,0,.2)!important}
+body.pv-perf-mid .card,body.pv-perf-mid .btn,body.pv-perf-mid .mini{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease!important}
+body.pv-perf-mid .card:hover{transform:translateY(-2px)!important}
+body.pv-perf-mid .pv254-preview-box,body.pv-perf-mid #pv254Preview{backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important}
+body.pv-perf-mid #pv253-particles{opacity:.18!important}
+body.pv-perf-high .hero{box-shadow:0 18px 48px rgba(0,0,0,.28)!important}
+body.pv-perf-high .hero:before{opacity:.55!important}
+body.pv-perf-high .card,body.pv-perf-high .panel,body.pv-perf-high .stats{box-shadow:0 12px 34px rgba(0,0,0,.25)!important}
+body.pv-perf-high .card,body.pv-perf-high .btn,body.pv-perf-high .mini{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease!important}
+body.pv-perf-high .card:hover{transform:translateY(-4px)!important}
+body.pv-perf-high .pv254-preview-box,body.pv-perf-high #pv254Preview{backdrop-filter:blur(9px)!important;-webkit-backdrop-filter:blur(9px)!important}
+body.pv-perf-high #pv253-particles{opacity:.28!important}
+@keyframes pv2810-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(max-width:600px){
+ .hero{padding:24px 4%!important}
+ .hero-art{min-height:145px!important}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .card .cover,.cover{height:125px!important}
+ .card-body{padding:10px!important}
+ .card h3{font-size:14px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <script id="pv2810-device-profile">
-(()=>{const ua=navigator.userAgent||'';const lowPhone=/Android|iPhone|iPad/i.test(ua);const xiaomi=/Xiaomi|Redmi|POCO/i.test(ua);if(lowPhone||xiaomi){document.documentElement.classList.add('pv2810-mobile');document.body.classList.add('pv-perf-low');}else{document.body.classList.add('pv-perf-mid');}document.body.classList.add('pv2810-light');})();
+(()=>{const ua=navigator.userAgent||'';if(/Android|iPhone|iPad/i.test(ua))document.documentElement.classList.add('pv2810-mobile');})();
 </script>
 </body></html>
