@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- PlayVault V28.0.1 — cinematic immersive interaction layer; preserves existing app logic. -->
+<!-- PlayVault V28.1.0 — cinematic immersive interaction layer; preserves existing app logic. -->
 <!-- PlayVault V24.3 · refreshed account dashboard based on user-provided visual references. -->
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PlayVault V28.0.1 — PlayVault</title><style>@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap');
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PlayVault V28.0.1 — PlayVault</title><style>400;500;700;900&display=swap');
 :root{--bg:#080b14;--panel:#111827;--panel2:#171f31;--line:#253149;--text:#eef2ff;--muted:#9ca9c3;--purple:#8b5cf6;--cyan:#38bdf8;--pink:#e879f9}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0%,#192140 0,transparent 38%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:14px 5%;background:#090d18e8;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);gap:20px}.brand{display:flex;align-items:center;gap:12px}.logo{display:grid;place-items:center;width:45px;height:45px;border-radius:14px;background:linear-gradient(135deg,var(--purple),var(--cyan));font-weight:900}.brand small{display:block;color:var(--muted);font-size:12px}nav{display:flex;gap:22px;color:#cbd5e1;font-size:14px}nav a:hover{color:var(--cyan)}#userbar{font-size:13px}.hero{min-height:390px;padding:65px 8%;display:flex;align-items:center;justify-content:space-between;gap:30px;overflow:hidden}.hero h1{font-size:clamp(38px,5vw,65px);line-height:1.35;margin:10px 0}.hero h1 span{background:linear-gradient(90deg,var(--cyan),var(--pink));background-clip:text;color:transparent}.hero p{color:var(--muted)}.eyebrow{letter-spacing:2px;color:var(--cyan);font-size:12px}.hero-art{width:330px;height:260px;position:relative;display:grid;place-items:center}.orbit{position:absolute;border:1px solid #6559d8;border-radius:50%;transform:rotate(-22deg)}.o1{width:300px;height:120px}.o2{width:230px;height:220px;border-color:#38bdf855}.floating{font-size:100px;filter:drop-shadow(0 0 30px #8b5cf6);z-index:1}.art-label{position:absolute;bottom:5px;right:10px;font-size:11px;letter-spacing:4px;color:#7c8ba8}.hero-actions{display:flex;gap:12px;margin-top:25px}.btn{border:0;border-radius:12px;padding:12px 20px;cursor:pointer;font-weight:700}.primary{background:linear-gradient(90deg,var(--purple),#6366f1);color:white}.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}.wide{width:100%}.stats{margin:0 5% 45px;border:1px solid var(--line);background:#111827aa;border-radius:18px;display:flex;justify-content:space-around;padding:22px}.stats div{text-align:center}.stats strong{display:block;font-size:20px}.stats span{font-size:12px;color:var(--muted)}main{padding:0 5%}section{padding:25px 0 45px}.section-head{display:flex;align-items:end;justify-content:space-between}h2{font-size:27px;margin:5px 0}.muted{color:var(--muted);font-size:14px}.filters{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}.filters input,.filters select{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:12px;min-width:150px}.filters input{flex:1}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}.card{background:linear-gradient(180deg,#141d30,#0f1523);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#6559d8}.cover{height:145px;display:grid;place-items:center;font-size:58px;background:linear-gradient(135deg,#26304a,#151d32);position:relative}.cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.cover .cover-emoji{position:relative;z-index:1;text-shadow:0 4px 14px #000}.cover.has-img .cover-emoji{opacity:0}.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080b14aa,transparent 65%);pointer-events:none}.card-body{padding:15px}.card h3{margin:0 0 8px}.tag{display:inline-block;border:1px solid #34415a;color:#b8c6e0;border-radius:99px;padding:3px 9px;font-size:11px;margin:2px}.card-actions{display:flex;gap:8px;margin-top:12px}.heart-btn{font-size:20px!important;transition:transform .18s,color .18s,filter .18s}.heart-btn.active{color:#ff355e!important;filter:drop-shadow(0 0 8px #ff355e88);transform:none}.heart-btn.pulse{animation:heartpop .42s cubic-bezier(.2,.8,.3,1)}@keyframes heartpop{0%{transform:scale(1)}35%{transform:scale(1.32)}65%{transform:scale(.92)}100%{transform:scale(1)}}.view-tabs{display:flex;gap:8px;overflow:auto;padding:8px 0 18px}.view-tab{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 15px;cursor:pointer;white-space:nowrap}.view-tab.active{background:linear-gradient(90deg,var(--purple),#6366f1);border-color:transparent}.view-pane{display:none}.view-pane.active{display:block}.card-actions button{flex:1;font-size:12px;padding:9px}.mini{background:var(--panel2);border:1px solid var(--line);color:white;border-radius:10px;cursor:pointer}.rating{color:#fbbf24}.download-list,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px}.download-item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid var(--line);gap:10px}.download-item:last-child{border:0}.about{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:25px;margin-bottom:35px}.admin{padding:25px;border:1px solid var(--line);border-radius:20px;margin-bottom:35px}.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.hidden{display:none!important}.modal{position:fixed;inset:0;background:#000b;z-index:10;display:grid;place-items:center;padding:20px}.modal-box{position:relative;width:min(480px,100%);background:#121a2b;border:1px solid var(--line);border-radius:22px;padding:28px;max-height:90vh;overflow:auto}.close{position:absolute;top:10px;left:12px;background:none;border:0;color:white;font-size:28px;cursor:pointer}.modal label{display:block;margin:15px 0}.modal input{display:block;width:100%;padding:12px;margin-top:6px;border-radius:10px;background:#0b1120;color:white;border:1px solid var(--line)}.warning{font-size:12px;color:#fbbf24;background:#3b2c15;padding:12px;border-radius:10px}.detailbox{width:min(700px,100%)}footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid var(--line)}.admin button{margin:5px} @media(max-width:800px){.top{flex-wrap:wrap}nav{order:3;width:100%;overflow:auto}.hero{padding:35px 6%;flex-direction:column;align-items:flex-start}.hero-art{align-self:center;width:100%;max-width:330px}.stats{gap:20px;flex-wrap:wrap}.filters>*{width:100%}}
 
 /* PlayVault v5 refinements */
@@ -660,55 +660,6 @@ body.light .pv61-dock{background:rgba(255,255,255,.9)!important;border-color:rgb
 }
 </style>
 
-<style id="pv2771-motion-upgrade">
-/* V27.7.1 — soft falling light particles and restrained ambient motion */
-body{
- background-size:190% 190%,190% 190%,190% 190%!important;
- animation:pv2771-background-drift 34s ease-in-out infinite alternate!important;
-}
-@keyframes pv2771-background-drift{
- 0%{background-position:0% 0%,100% 30%,50% 0%}
- 50%{background-position:55% 40%,20% 65%,70% 50%}
- 100%{background-position:100% 80%,0% 100%,20% 100%}
-}
-body>main,body>.hero,body>.stats,body>.pv-footer-stack{position:relative;z-index:1}
-#pv253-particles{
- display:block!important;position:fixed!important;inset:0!important;
- width:100vw!important;height:100vh!important;z-index:0!important;
- pointer-events:none!important;opacity:.72!important;
-}
-body.pv-perf-low #pv253-particles{opacity:.34!important}
-body.pv-perf-mid #pv253-particles{opacity:.54!important}
-body.pv-perf-high #pv253-particles{opacity:.78!important}
-body.pv25-motion-off #pv253-particles{display:none!important}
-body>.hero,.stats,.pv24-hero{
- animation:pv2771-soft-breathe 9s ease-in-out infinite alternate;
-}
-@keyframes pv2771-soft-breathe{
- 0%{box-shadow:0 12px 38px rgba(0,0,0,.17),inset 0 1px rgba(255,255,255,.035)}
- 100%{box-shadow:0 18px 48px rgba(91,70,180,.14),inset 0 1px rgba(255,255,255,.075)}
-}
-.brand .logo{animation:pv2771-logo-pulse 5s ease-in-out infinite}
-@keyframes pv2771-logo-pulse{0%,100%{filter:saturate(1);transform:translateY(0)}50%{filter:saturate(1.25) brightness(1.12);transform:translateY(-2px)}}
-.pv-nav a>span,.pv61-dock-item>span{transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .28s ease}
-@media(hover:hover){.pv-nav a:hover>span,.pv61-dock-item:hover>span{transform:translateY(-3px) scale(1.09);filter:drop-shadow(0 5px 9px rgba(167,139,250,.35))}}
-.card,.pv254-card,.pv24-plan,.panel,.about,.download-list{
- transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .4s ease,border-color .35s ease!important;
-}
-@media(hover:hover){
- .card:hover,.pv254-card:hover,.pv24-plan:hover{transform:translateY(-5px) scale(1.008)!important}
-}
-.pv2645-bot-head,#pv2645-floatbot-toggle{transition:filter .3s ease,box-shadow .3s ease,transform .3s ease}
-#pv2645-floatbot-toggle{animation:pv2771-bot-glow 4.5s ease-in-out infinite}
-@keyframes pv2771-bot-glow{0%,100%{box-shadow:0 8px 25px rgba(0,0,0,.2),0 0 0 rgba(139,92,246,0)}50%{box-shadow:0 10px 32px rgba(0,0,0,.25),0 0 20px rgba(139,92,246,.18)}}
-body.light{background-size:190% 190%,190% 190%,190% 190%!important}
-@media(prefers-reduced-motion:reduce){
- body{animation:none!important}
- body>.hero,.stats,.pv24-hero,.brand .logo,#pv2645-floatbot-toggle{animation:none!important}
- #pv253-particles{display:none!important}
- .pv-nav a>span,.pv61-dock-item>span{transition:none!important}
-}
-</style>
 <link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#080b14"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="./icon.svg"><style id="pv-server-catalog-style">.pv-server-game{min-width:0}.pv-server-game .pv-server-meta{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.pv-server-game .pv-server-meta span{font-size:12px;padding:5px 8px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}.pv-server-game .pv-server-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pv-server-game .pv-server-actions a,.pv-server-game .pv-server-actions button{font:inherit;text-decoration:none}.pv-server-game .pv-server-actions a{display:inline-flex;align-items:center;padding:9px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);color:var(--text)}.pv-server-game .pv-server-actions button{padding:9px 12px;border-radius:10px;background:var(--purple);color:white;border:0;cursor:pointer}.pv-server-empty{padding:14px;color:var(--muted);grid-column:1/-1}</style></head><body><div id="pvOfflineBanner" class="pv-offline-banner" role="status" aria-live="polite" hidden><span>📡</span><b>حالت آفلاین</b><span>نسخه ذخیره‌شده سایت در دسترس است؛ دانلود، پرداخت، ورود و امکانات آنلاین تا اتصال دوباره در دسترس نیستند.</span></div><style>.pv-offline-banner{position:sticky;top:0;z-index:10050;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#302512;color:#ffe4a3;border-bottom:1px solid #8b6a2b;font-size:13px;text-align:center}.pv-offline-banner[hidden]{display:none!important}.pv-offline-banner span:last-child{opacity:.9}.pv-offline-mode .online-only{opacity:.55;pointer-events:none}</style>
 <header class="top"><div class="brand"><span class="logo">PV</span><div><b>PlayVault</b><small>دنیای کشف بازی</small></div></div><button id="pvSidebarToggle" class="mini pv-sidebar-toggle" type="button" aria-label="جمع یا باز کردن منو" aria-expanded="true" onclick="pvToggleSidebar()">☰</button><nav class="pv-nav" id="pvSidebarNav"><a aria-label="لاگین" href="#login" onclick="showView('login')"><span>🔐</span><b>لاگین</b></a><a aria-label="کتابخانه" href="#catalog" onclick="showView('catalog')"><span>🎮</span><b>کتابخانه</b></a><a aria-label="حساب من" href="#profile" onclick="showView('profile')"><span>👤</span><b>حساب من</b></a><a aria-label="PlayVault Plus" href="#plus" onclick="showView('plus')"><span>✦</span><b>PlayVault Plus</b></a><a aria-label="اعلان‌ها" href="#notifications" onclick="showView('notifications')"><span>🔔</span><b>اعلان‌ها</b></a><a aria-label="انجمن" href="#community" onclick="showView('community')"><span>🌐</span><b>انجمن</b></a><a aria-label="بات تحلیل متن" href="#moderationBot" onclick="showView('moderationBot')"><span>🤖</span><b>بات تحلیل متن</b></a><a aria-label="پیام خصوصی" href="#dm" onclick="showView('dm')"><span>✉️</span><b>پیام خصوصی</b></a><a href="#pv23Admin" id="pvSidebarAdmin" class="hidden" onclick="showView('pv23Admin')"><span>🛡️</span><b>مدیریت</b></a><a aria-label="درباره" href="#about" onclick="showView('about')"><span>ℹ️</span><b>درباره</b></a></nav><div class="pv-language"><label for="pvLang">🌐 زبان</label><select id="pvLang" aria-label="Select language"><option value="fa">فارسی</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="zh-CN">中文</option></select></div><div class="pv-bell-wrap"><button id="pvBell" class="pv-bell" type="button" aria-label="اعلان‌ها" onclick="pv21ToggleBell()">🔔<span id="pvBellCount" class="pv-bell-count"></span></button><div id="pvBellPanel" class="pv-bell-panel hidden"><div class="pv-bell-head"><b>اعلان‌ها</b><button class="mini" onclick="showView('notifications');pv21ToggleBell(false)">مشاهده همه</button></div><div id="pvBellPreview"></div></div></div><div id="userbar"></div></header>
 <section class="hero"><div><p class="eyebrow">PLAY • EXPLORE • REVIEW</p><h1>بازی بعدی‌ات را<br><span>پیدا کن.</span></h1><p>کشف، بررسی و دنبال‌کردن بازی‌ها در یک کتابخانه.</p><div class="hero-actions"><a class="btn primary" href="#catalog">کشف بازی‌ها</a><button class="btn ghost" id="loginOpen" onclick="showView('login')">ورود / ثبت‌نام</button></div></div><div class="hero-art"><div class="orbit o1"></div><div class="orbit o2"></div><div class="floating">🎮</div><div class="art-label">YOUR NEXT<br>ADVENTURE</div></div></section>
@@ -1423,48 +1374,6 @@ async function pv246AdminLoginAnalytics(){const out=document.getElementById('pv2
 })();
 </script>
 
-
-<script id="pv253-dynamic-ui">
-(function(){
- if(window.__pv253Init)return;window.__pv253Init=true;
- const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const canvas=document.createElement('canvas');canvas.id='pv253-particles';canvas.setAttribute('aria-hidden','true');document.body.prepend(canvas);
- let ctx=canvas.getContext('2d',{alpha:true}),particles=[],w=0,h=0,dpr=1,raf=0;
- function resize(){
-  dpr=Math.min(window.devicePixelRatio||1,1.35);w=window.innerWidth;h=window.innerHeight;
-  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';
-  if(ctx)ctx.setTransform(dpr,0,0,dpr,0,0);
-  const mobile=w<700,low=document.body.classList.contains('pv-perf-low');
-  const count=mobile?(low?7:11):Math.min(38,Math.max(16,Math.floor(w*h/36000)));
-  particles=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,vy:.34+Math.random()*.72,vx:(Math.random()-.5)*.16,r:.75+Math.random()*1.9,alpha:.28+Math.random()*.48,phase:Math.random()*Math.PI*2,trail:2+Math.random()*5}));
- }
- function draw(){
-  if(!ctx)return;
-  if(document.hidden||document.body.classList.contains('pv25-motion-off')||reduced){ctx.clearRect(0,0,w,h);raf=0;return}
-  ctx.clearRect(0,0,w,h);
-  particles.forEach(p=>{
-   p.y+=p.vy;p.x+=p.vx+Math.sin(p.y*.012+p.phase)*.08;
-   if(p.y>h+12){p.y=-12;p.x=Math.random()*w}
-   if(p.x<-12)p.x=w+12;if(p.x>w+12)p.x=-12;
-   ctx.save();ctx.globalAlpha=p.alpha;
-   ctx.shadowColor='rgba(255,255,255,.95)';ctx.shadowBlur=9;
-   ctx.strokeStyle='rgba(255,255,255,.24)';ctx.lineWidth=p.r*.8;
-   ctx.beginPath();ctx.moveTo(p.x,p.y-p.trail);ctx.lineTo(p.x-p.vx*2,p.y);ctx.stroke();
-   ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
-   ctx.restore();
-  });
-  raf=requestAnimationFrame(draw);
- }
- function start(){if(!reduced&&!document.hidden&&!document.body.classList.contains('pv25-motion-off')&&!raf)draw()}
- function stop(){if(raf){cancelAnimationFrame(raf);raf=0}if(ctx)ctx.clearRect(0,0,w,h)}
- resize();window.addEventListener('resize',resize,{passive:true});document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
- const motionObserver=new MutationObserver(()=>document.body.classList.contains('pv25-motion-off')?stop():start());motionObserver.observe(document.body,{attributes:true,attributeFilter:['class']});start();
- function reveal(){const targets=document.querySelectorAll('section,.card,.panel,.about,.download-list,.pv25-theme,.pv24-card-info,.pv246-metric');targets.forEach(el=>{if(el.closest('#pv253-particles')||el.classList.contains('pv253-visible')||el.classList.contains('pv253-reveal'))return;el.classList.add('pv253-reveal')});if(!('IntersectionObserver'in window)||reduced){targets.forEach(el=>el.classList.add('pv253-visible'));return}const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('pv253-visible');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -30px 0px'});targets.forEach(el=>{if(el.classList.contains('pv253-reveal'))io.observe(el)});}
- function ripple(e){const b=e.target.closest('button,.btn,.mini,.view-tab');if(!b||reduced||document.body.classList.contains('pv25-motion-off'))return;const rect=b.getBoundingClientRect(),size=Math.max(rect.width,rect.height);const r=document.createElement('span');r.className='pv253-ripple';r.style.width=r.style.height=size+'px';r.style.left=(e.clientX-rect.left-size/2)+'px';r.style.top=(e.clientY-rect.top-size/2)+'px';if(getComputedStyle(b).position==='static')b.style.position='relative';b.style.overflow='hidden';b.appendChild(r);setTimeout(()=>r.remove(),600)}
- if(window.matchMedia('(pointer:fine)').matches)document.addEventListener('click',ripple);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',reveal);else reveal();
- window.pv253RefreshAnimations=reveal;
-})();
-</script>
 
 <style id="pv2542-adaptive-style">
 /* Adaptive engine: preserve visual effects and select intensity by capability */
@@ -2292,196 +2201,7 @@ body.light .top{background:rgba(255,255,255,.78)}
 
 
 <!-- PlayVault V27.9 · depth, motion and visual polish -->
-<style id="pv2790-depth-polish">
-:root{--pv79-shadow:0 22px 55px rgba(0,0,0,.34),0 6px 18px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.09);--pv79-edge:rgba(193,170,255,.2);--pv79-cyan:rgba(35,213,235,.2)}
-body{perspective:1200px}
-main{isolation:isolate}
-.top,.panel,.admin,.stats,.about,.download-list,.pro-banner,.pvbot-hero,.pv242-account-hero{border:1px solid var(--pv79-edge);box-shadow:var(--pv79-shadow);background-image:linear-gradient(145deg,rgba(255,255,255,.055),transparent 42%)}
-.card{border:1px solid rgba(180,160,255,.18);box-shadow:0 18px 38px rgba(0,0,0,.3),0 5px 12px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.1);transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,border-color .32s}
-.card:hover{box-shadow:0 28px 60px rgba(0,0,0,.42),0 0 28px rgba(139,92,246,.16),inset 0 1px rgba(255,255,255,.16);border-color:rgba(174,145,255,.48)}
-.card .cover{transform:translateZ(18px);transform-style:preserve-3d}
-.card .cover img{backface-visibility:hidden}
-.btn,.mini,.view-tab{box-shadow:0 7px 18px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.16);transition:transform .22s ease,box-shadow .22s,border-color .22s}
-.btn:hover,.mini:hover,.view-tab:hover{box-shadow:0 12px 28px rgba(0,0,0,.25),0 0 22px rgba(139,92,246,.18),inset 0 1px rgba(255,255,255,.2)}
-button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:2px solid #23d5ab;outline-offset:3px}
-.hero{transform-style:preserve-3d}
-.hero-art{transform-style:preserve-3d;filter:drop-shadow(0 22px 35px rgba(0,0,0,.25))}
-.hero-art:before,.hero-art:after{content:"";position:absolute;pointer-events:none;border-radius:28%;transform-style:preserve-3d;z-index:-1}
-.hero-art:before{width:clamp(90px,13vw,170px);height:clamp(90px,13vw,170px);right:7%;top:5%;border:1px solid rgba(173,146,255,.35);background:linear-gradient(145deg,rgba(139,92,246,.17),rgba(35,213,235,.04));box-shadow:inset 0 0 35px rgba(139,92,246,.15),0 22px 45px rgba(0,0,0,.2);transform:rotateX(58deg) rotateZ(35deg);animation:pv79CubeFloat 10s ease-in-out infinite}
-.hero-art:after{width:clamp(45px,7vw,85px);height:clamp(45px,7vw,85px);left:6%;bottom:8%;border:1px solid rgba(35,213,235,.38);background:radial-gradient(circle at 30% 25%,#ffffff66,transparent 28%),linear-gradient(145deg,rgba(35,213,235,.22),rgba(139,92,246,.12));border-radius:50%;box-shadow:0 0 35px rgba(35,213,235,.2),inset -12px -12px 24px rgba(0,0,0,.22);animation:pv79OrbFloat 7s ease-in-out infinite}
-@keyframes pv79CubeFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -16px;rotate:12deg}}
-@keyframes pv79OrbFloat{0%,100%{translate:0 0;scale:1}50%{translate:0 -18px;scale:1.07}}
-.pv79-particle-field{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
-.pv79-particle-field i{position:absolute;width:3px;height:3px;border-radius:50%;background:#c9b8ff;box-shadow:0 0 12px 3px rgba(139,92,246,.55);opacity:.5;animation:pv79Drift var(--d,12s) linear infinite;left:var(--x,50%);top:110%}
-.pv79-particle-field i:nth-child(3n){background:#7debdc;box-shadow:0 0 12px 3px rgba(35,213,235,.45);width:2px;height:2px}
-@keyframes pv79Drift{to{transform:translate3d(var(--dx,25px),-125vh,0) scale(.3);opacity:0}}
-.hero h1,.section-head h2{ text-shadow:0 3px 0 rgba(0,0,0,.12),0 10px 28px rgba(0,0,0,.2)}
-.hero h1 span{filter:drop-shadow(0 0 18px rgba(139,92,246,.18))}
-.card .cover,.panel,.stats,.about,.pro-banner,.pvbot-hero{transform-style:preserve-3d}
-.card .cover:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(145deg,rgba(255,255,255,.12),transparent 36%,transparent 70%,rgba(139,92,246,.08));mix-blend-mode:screen;opacity:.65}
-.icon,svg,.nav-icon{transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .28s}
-a:hover .icon,button:hover .icon,.nav-item:hover svg,.view-tab:hover svg{transform:translateY(-2px) rotate(-5deg) scale(1.08);filter:drop-shadow(0 0 8px rgba(139,92,246,.45))}
-body.light .card,body.light .panel,body.light .stats,body.light .about{box-shadow:0 18px 42px rgba(40,50,90,.12),0 4px 12px rgba(40,50,90,.07),inset 0 1px rgba(255,255,255,.85)}
-@media(max-width:700px){.hero-art:before{opacity:.55}.hero-art:after{opacity:.65}.card{box-shadow:0 12px 26px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.08)}}
-@media(prefers-reduced-motion:reduce){.hero-art:before,.hero-art:after,.pv79-particle-field i{animation:none!important}.card,.btn,.mini,.view-tab,.icon,svg{transition:none!important}}
-</style>
-<script id="pv2790-depth-script">
-(()=>{'use strict';
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-const hero=document.querySelector('.hero');
-if(hero&&!hero.querySelector('.pv79-particle-field')&&!reduced){
- const field=document.createElement('div');field.className='pv79-particle-field';field.setAttribute('aria-hidden','true');
- for(let i=0;i<18;i++){const p=document.createElement('i');p.style.setProperty('--x',(3+Math.random()*94)+'%');p.style.setProperty('--d',(9+Math.random()*15)+'s');p.style.setProperty('--dx',(-35+Math.random()*70)+'px');p.style.animationDelay=(-Math.random()*18)+'s';field.appendChild(p)}
- hero.appendChild(field);
-}
-if(fine&&!reduced){
- document.querySelectorAll('.card').forEach(card=>{if(card.dataset.pv79Depth)return;card.dataset.pv79Depth='1';card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.setProperty('--pv79-rx',(-y*4)+'deg');card.style.setProperty('--pv79-ry',(x*5)+'deg')},{passive:true})});
-}
-document.addEventListener('visibilitychange',()=>{document.body.classList.toggle('pv79-page-hidden',document.hidden)});
-})();
-</script>
-
-
 <!-- PlayVault V28.0 · real-time WebGL spatial objects -->
-<style id="pv2800-webgl-style">
-/* Hero orbit repair: keep both rings centered and full-size around the game icon. */
-.hero-art{position:relative;isolation:isolate;min-height:260px;overflow:visible}
-.hero-art>.orbit{position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;margin:0!important;z-index:1!important;pointer-events:none;transform-origin:center}
-.hero-art>.o1{width:340px!important;height:155px!important;animation:pv80OrbitOne 18s linear infinite!important}
-.hero-art>.o2{width:260px!important;height:245px!important;animation:pv80OrbitTwo 24s linear infinite!important}
-@keyframes pv80OrbitOne{from{transform:translate(-50%,-50%) rotate(-22deg)}to{transform:translate(-50%,-50%) rotate(338deg)}}
-@keyframes pv80OrbitTwo{from{transform:translate(-50%,-50%) rotate(22deg)}to{transform:translate(-50%,-50%) rotate(-338deg)}}
-.hero-art>.floating{position:relative!important;z-index:3!important}
-.hero-art>.art-label{position:absolute!important;right:10px!important;bottom:5px!important;z-index:4!important}
-.pv80-webgl-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block}
-.hero-art.pv80-webgl-ready:before,.hero-art.pv80-webgl-ready:after{opacity:.42}
-body.pv-perf-low{--pv80-motion-speed:1}
-body.pv-perf-low{background-size:120% 120%;animation-duration:85s!important}
-body.pv-perf-low .pv78-cursor-glow{display:none!important}
-body.pv-perf-low .pv79-particle-field i{animation-duration:30s!important;opacity:.18!important;box-shadow:0 0 5px 1px rgba(139,92,246,.25)!important}
-body.pv-perf-low .stats,body.pv-perf-low .panel,body.pv-perf-low .about,body.pv-perf-low .download-list,body.pv-perf-low .admin,body.pv-perf-low .pro-banner,body.pv-perf-low .pvbot-hero,body.pv-perf-low .pv242-account-hero{backdrop-filter:blur(4px)!important}
-body.pv-perf-low .card{will-change:auto!important;transform:none!important;transition:box-shadow .16s ease,border-color .16s ease!important}
-body.pv-perf-low .card:hover{transform:none!important}
-body.pv-perf-low .hero-art .floating{animation-duration:10s!important}
-body.pv-perf-low .btn,body.pv-perf-low .mini,body.pv-perf-low .view-tab{transition-duration:.14s!important}
-body.pv-perf-mid{background-size:130% 130%;animation-duration:58s!important}
-body.pv-perf-mid .pv79-particle-field i{box-shadow:0 0 7px 2px rgba(139,92,246,.35)!important}
-@media(max-width:700px){
- .hero-art{min-height:210px}
- .hero-art>.o1{width:min(300px,92vw)!important;height:135px!important}
- .hero-art>.o2{width:min(235px,75vw)!important;height:205px!important}
- .pv80-webgl-canvas{opacity:.72}
-}
-@media(prefers-reduced-motion:reduce){.pv80-webgl-canvas{display:none!important}.hero-art>.orbit{animation:none!important;transform:translate(-50%,-50%) rotate(-22deg)!important}}
-</style>
-<script type="module" id="pv2800-webgl-script">
-(async()=>{
- 'use strict';
- const host=document.querySelector('.hero-art');
- if(!host||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const getMode=()=>document.body.classList.contains('pv-perf-low')?'low':document.body.classList.contains('pv-perf-high')?'high':'mid';
- let THREE;
- try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js')}
- catch(e){console.warn('PlayVault WebGL unavailable; lightweight CSS fallback remains active.',e);return}
- if(!('WebGLRenderingContext'in window))return;
- let renderer;
- try{renderer=new THREE.WebGLRenderer({alpha:true,antialias:false,powerPreference:'low-power',stencil:false,depth:true,precision:'mediump'})}
- catch(e){console.warn('PlayVault WebGL initialization failed; CSS fallback remains active.',e);return}
- const canvas=renderer.domElement;
- canvas.className='pv80-webgl-canvas';canvas.setAttribute('aria-hidden','true');
- host.prepend(canvas);host.classList.add('pv80-webgl-ready');
- renderer.setClearColor(0x000000,0);
- renderer.outputColorSpace=THREE.SRGBColorSpace;
- const scene=new THREE.Scene();
- const camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(0,0,8.2);
- scene.add(new THREE.AmbientLight(0xc8d4ff,1.35));
- const violet=new THREE.PointLight(0x9b70ff,9,14);violet.position.set(-3,2,4);scene.add(violet);
- const cyan=new THREE.PointLight(0x36ddeb,7,13);cyan.position.set(3,-2,3);scene.add(cyan);
- const group=new THREE.Group();scene.add(group);
- const mats=[
-  new THREE.MeshStandardMaterial({color:0x9b78ff,metalness:.38,roughness:.48,transparent:true,opacity:.88}),
-  new THREE.MeshStandardMaterial({color:0x38d8d0,metalness:.3,roughness:.5,transparent:true,opacity:.86}),
-  new THREE.MeshBasicMaterial({color:0xc9bbff,wireframe:true,transparent:true,opacity:.45})
- ];
- const shapes=[];
- function add(geometry,material,x,y,z,scale,rx,ry){
-  const mesh=new THREE.Mesh(geometry,material);mesh.position.set(x,y,z);mesh.scale.setScalar(scale);mesh.rotation.set(rx,ry,0);mesh.userData.baseY=y;mesh.userData.phase=Math.random()*Math.PI*2;mesh.userData.speed=.2+Math.random()*.16;group.add(mesh);shapes.push(mesh);
- }
- add(new THREE.IcosahedronGeometry(1,0),mats[0],-1.55,.12,-.5,.7,.25,.3);
- add(new THREE.TorusGeometry(.78,.075,6,36),mats[1],1.45,-.12,-.25,.88,.6,.1);
- add(new THREE.OctahedronGeometry(.66,0),mats[2],.05,1.02,-1,.55,.2,.6);
- const starGeo=new THREE.BufferGeometry(),starCount=24,positions=new Float32Array(starCount*3);
- for(let i=0;i<starCount;i++){positions[i*3]=(Math.random()-.5)*6.5;positions[i*3+1]=(Math.random()-.5)*3.6;positions[i*3+2]=(Math.random()-.5)*1.5-1}
- starGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));
- const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xb8a5ff,size:.027,transparent:true,opacity:.55,sizeAttenuation:true}));group.add(stars);
- let visible=true,raf=0,last=0,elapsed=0,disposed=false,mode=getMode(),pixelRatio=1;
- function applyMode(){
-  mode=getMode();
-  const settings={low:{fps:22,pixel:.72},mid:{fps:30,pixel:.9},high:{fps:40,pixel:1.15}}[mode];
-  pixelRatio=Math.min(window.devicePixelRatio||1,settings.pixel);
-  renderer.setPixelRatio(pixelRatio);
-  resize();
- }
- function resize(){const r=host.getBoundingClientRect();const w=Math.max(1,r.width),h=Math.max(1,r.height);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)}
- const ro=new ResizeObserver(resize);ro.observe(host);applyMode();
- const io=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);if(visible)start();else stop()},{threshold:.01});io.observe(host);
- function frame(t){
-  if(disposed||!visible||document.hidden){raf=0;return}
-  raf=requestAnimationFrame(frame);
-  const fps=mode==='low'?22:mode==='high'?40:30,interval=1000/fps;
-  if(t-last<interval)return;
-  const dt=Math.min(.06,(t-last)/1000||.016);last=t;elapsed+=dt;
-  group.rotation.y=Math.sin(elapsed*.2)*.1;group.rotation.x=Math.cos(elapsed*.16)*.045;
-  shapes.forEach(m=>{m.rotation.x+=dt*m.userData.speed*.3;m.rotation.y+=dt*m.userData.speed;m.position.y=m.userData.baseY+Math.sin(elapsed*m.userData.speed*1.7+m.userData.phase)*.1});
-  stars.rotation.y=elapsed*.012;violet.position.x=-3+Math.sin(elapsed*.35)*.3;cyan.position.y=-2+Math.cos(elapsed*.3)*.25;
-  renderer.render(scene,camera);
- }
- function start(){if(!raf&&!document.hidden&&visible)raf=requestAnimationFrame(frame)}
- function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
- const modeObserver=new MutationObserver(()=>{const next=getMode();if(next!==mode){applyMode();last=0;if(visible)start()}});
- modeObserver.observe(document.body,{attributes:true,attributeFilter:['class']});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(visible)start()});
- if(visible)start();
- window.addEventListener('pagehide',()=>{disposed=true;stop();io.disconnect();ro.disconnect();modeObserver.disconnect();shapes.forEach(m=>m.geometry.dispose());starGeo.dispose();mats.forEach(m=>m.dispose());stars.material.dispose();renderer.dispose()},{once:true});
-})().catch(e=>console.warn('PlayVault WebGL fallback:',e));
-</script>
-
-
-<style id="pv80-motion-polish">
-/* Lightweight motion polish: decorative only, no layout or feature changes. */
-@keyframes pv80HeroFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
-@keyframes pv80SoftPulse{0%,100%{filter:drop-shadow(0 0 8px rgba(139,92,246,.18))}50%{filter:drop-shadow(0 0 17px rgba(56,217,208,.32))}}
-@keyframes pv80ButtonSweep{0%{transform:translateX(-130%) skewX(-18deg);opacity:0}18%{opacity:.45}55%,100%{transform:translateX(240%) skewX(-18deg);opacity:0}}
-@keyframes pv80CardShimmer{0%{transform:translateX(-150%);opacity:0}20%{opacity:.22}60%,100%{transform:translateX(160%);opacity:0}}
-@keyframes pv80IconNudge{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-3px) rotate(-5deg)}70%{transform:translateY(1px) rotate(3deg)}}
-@keyframes pv80StatGlow{0%,100%{text-shadow:0 0 0 rgba(139,92,246,0)}50%{text-shadow:0 0 16px rgba(139,92,246,.28)}}
-.hero-art>.floating{animation:pv80HeroFloat 5.8s ease-in-out infinite,pv80SoftPulse 4.8s ease-in-out infinite;transform-origin:center}
-.btn,.mini,.view-tab{position:relative;isolation:isolate;overflow:hidden}
-.btn:after,.mini:after,.view-tab:after{content:"";position:absolute;top:-35%;bottom:-35%;left:0;width:34%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.19),transparent);transform:translateX(-150%) skewX(-18deg);opacity:0}
-.btn:hover:after,.mini:hover:after,.view-tab:hover:after{animation:pv80ButtonSweep .85s ease-out}
-.card{position:relative}
-.card:before,.panel:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.035) 48%,transparent 68%);opacity:0;transition:opacity .25s ease}
-.card:hover:before,.panel:hover:before{opacity:1}
-.card .cover img{transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .4s ease}
-.card:hover .cover img{transform:scale(1.045);filter:saturate(1.08)}
-.card .cover:after{transition:opacity .3s ease}
-.card:hover .cover:after{opacity:.82}
-.stats strong{animation:pv80StatGlow 6s ease-in-out infinite}
-nav a{position:relative;transition:color .22s ease,text-shadow .22s ease}
-nav a:after{content:"";position:absolute;left:50%;right:50%;bottom:-7px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--purple),var(--cyan));transition:left .22s ease,right .22s ease}
-nav a:hover:after{left:0;right:0}
-button svg,i, .btn svg,.mini svg{transition:transform .24s ease,filter .24s ease}
-button:hover svg,button:hover i,.btn:hover svg,.mini:hover svg{transform:translateY(-2px) rotate(-4deg);filter:drop-shadow(0 0 5px rgba(139,92,246,.35))}
-.pv-perf-low .hero-art>.floating{animation:pv80HeroFloat 9s ease-in-out infinite!important;filter:drop-shadow(0 0 12px rgba(139,92,246,.2))!important}
-.pv-perf-low .stats strong{animation:none!important}
-.pv-perf-low .card:before,.pv-perf-low .panel:before{display:none!important}
-.pv-perf-low .btn:after,.pv-perf-low .mini:after,.pv-perf-low .view-tab:after{display:none!important}
-.pv-perf-mid .hero-art>.floating{animation-duration:7.5s,7s}
-@media(hover:none){.btn:after,.mini:after,.view-tab:after{display:none!important}.card:hover .cover img{transform:none!important;filter:none!important}}
-@media(prefers-reduced-motion:reduce){.hero-art>.floating,.stats strong{animation:none!important}.btn:after,.mini:after,.view-tab:after{display:none!important}.card,.card .cover img,nav a,nav a:after{transition:none!important}}
-</style>
-
 <script id="pv-offline-pwa-runtime">(()=>{const banner=document.getElementById('pvOfflineBanner');function status(){const off=!navigator.onLine;document.body.classList.toggle('pv-offline-mode',off);if(banner)banner.hidden=!off;}window.addEventListener('online',status);window.addEventListener('offline',status);status();if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(err=>console.warn('PlayVault offline cache unavailable:',err)));}})();</script><script id="pv-server-catalog-runtime">
 (()=> {
  const URL='https://cjtfzplxfbyqhqtwwjlv.supabase.co';
@@ -2521,4 +2241,26 @@ button:hover svg,button:hover i,.btn:hover svg,.mini:hover svg{transform:transla
  window.addEventListener('online',load);
  load();
 })();
-</script></body></html>
+</script>
+<!-- PlayVault V28.1.0: Redmi 9 first, lightweight 2D rendering -->
+<style id="pv2810-lightweight-ui">
+:root{--pv2810-shadow:none!important;}
+html{scroll-behavior:auto!important}
+body{font-family:Tahoma,Arial,sans-serif!important;background:var(--bg,#080b14)!important;background-image:none!important;background-attachment:scroll!important;perspective:none!important;letter-spacing:0!important}
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;text-shadow:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;transform-style:flat!important;will-change:auto!important}
+.hero{min-height:0!important;padding:28px 5%!important;border:0!important;border-radius:0!important;background:var(--panel,#111827)!important}
+.hero:before,.hero:after,.hero-art:before,.hero-art:after,.hero-art>.orbit,.pv79-particle-field,#pv253-particles,.pv80-webgl-canvas{display:none!important;content:none!important}
+.hero-art{min-height:120px!important;height:120px!important;overflow:hidden!important}
+.hero-art>.floating{font-size:64px!important;animation:none!important}
+.card,.panel,.stats,.about,.pro-banner,.pvbot-hero,.pv242-account-hero,.admin,.download-list{background:var(--panel,#111827)!important;border:1px solid var(--line,#253149)!important;border-radius:12px!important}
+.card:hover,.card:active,.btn:hover,.mini:hover,.view-tab:hover{transform:none!important}
+.card .cover,.cover{height:140px!important}
+.card .cover img{transform:none!important;filter:none!important}
+.top{background:var(--bg,#080b14)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.stats{margin-left:4%!important;margin-right:4%!important}
+@media(max-width:600px){.hero{padding:22px 4%!important}.hero-art{display:none!important}.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.card .cover,.cover{height:112px!important}.card-body{padding:10px!important;gap:5px!important}.card h3{font-size:14px!important}.card p,.card .muted{font-size:12px!important}.card-actions{gap:5px!important;flex-wrap:wrap!important}.card-actions button{padding:8px 5px!important;font-size:11px!important}.top{padding:9px 3%!important}.stats{padding:10px!important;gap:8px!important}.stats strong{font-size:16px!important}}
+</style>
+<script id="pv2810-device-profile">
+(()=>{const ua=navigator.userAgent||'';const lowPhone=/Android|iPhone|iPad/i.test(ua);const xiaomi=/Xiaomi|Redmi|POCO/i.test(ua);if(lowPhone||xiaomi){document.documentElement.classList.add('pv2810-mobile');document.body.classList.add('pv-perf-low');}else{document.body.classList.add('pv-perf-mid');}document.body.classList.add('pv2810-light');})();
+</script>
+</body></html>
