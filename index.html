@@ -2263,7 +2263,7 @@ body.light .top{background:rgba(255,255,255,.78)}
   main.querySelectorAll('.card .cover img').forEach(mark);
   main.addEventListener('load',e=>{const img=e.target;if(!img.matches?.('.card .cover img'))return;img.removeAttribute('data-pv78-loading');img.dataset.pv78Ready='1';},true);
   main.addEventListener('error',e=>{const img=e.target;if(img.matches?.('.card .cover img'))img.removeAttribute('data-pv78-loading');},true);
-  main.addEventListener('DOMNodeInserted',e=>{const node=e.target;if(node?.matches?.('.card .cover img'))mark(node);node?.querySelectorAll?.('.card .cover img').forEach(mark);});
+  // Newly loaded images receive the ready-state transition through the delegated capture listener above.
  }
 })();
 </script>
