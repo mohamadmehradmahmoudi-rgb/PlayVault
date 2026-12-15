@@ -2447,4 +2447,39 @@ body.pv-perf-mid .pv79-particle-field i{box-shadow:0 0 7px 2px rgba(139,92,246,.
 })().catch(e=>console.warn('PlayVault WebGL fallback:',e));
 </script>
 
+
+<style id="pv80-motion-polish">
+/* Lightweight motion polish: decorative only, no layout or feature changes. */
+@keyframes pv80HeroFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
+@keyframes pv80SoftPulse{0%,100%{filter:drop-shadow(0 0 8px rgba(139,92,246,.18))}50%{filter:drop-shadow(0 0 17px rgba(56,217,208,.32))}}
+@keyframes pv80ButtonSweep{0%{transform:translateX(-130%) skewX(-18deg);opacity:0}18%{opacity:.45}55%,100%{transform:translateX(240%) skewX(-18deg);opacity:0}}
+@keyframes pv80CardShimmer{0%{transform:translateX(-150%);opacity:0}20%{opacity:.22}60%,100%{transform:translateX(160%);opacity:0}}
+@keyframes pv80IconNudge{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-3px) rotate(-5deg)}70%{transform:translateY(1px) rotate(3deg)}}
+@keyframes pv80StatGlow{0%,100%{text-shadow:0 0 0 rgba(139,92,246,0)}50%{text-shadow:0 0 16px rgba(139,92,246,.28)}}
+.hero-art>.floating{animation:pv80HeroFloat 5.8s ease-in-out infinite,pv80SoftPulse 4.8s ease-in-out infinite;transform-origin:center}
+.btn,.mini,.view-tab{position:relative;isolation:isolate;overflow:hidden}
+.btn:after,.mini:after,.view-tab:after{content:"";position:absolute;top:-35%;bottom:-35%;left:0;width:34%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.19),transparent);transform:translateX(-150%) skewX(-18deg);opacity:0}
+.btn:hover:after,.mini:hover:after,.view-tab:hover:after{animation:pv80ButtonSweep .85s ease-out}
+.card{position:relative}
+.card:before,.panel:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.035) 48%,transparent 68%);opacity:0;transition:opacity .25s ease}
+.card:hover:before,.panel:hover:before{opacity:1}
+.card .cover img{transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .4s ease}
+.card:hover .cover img{transform:scale(1.045);filter:saturate(1.08)}
+.card .cover:after{transition:opacity .3s ease}
+.card:hover .cover:after{opacity:.82}
+.stats strong{animation:pv80StatGlow 6s ease-in-out infinite}
+nav a{position:relative;transition:color .22s ease,text-shadow .22s ease}
+nav a:after{content:"";position:absolute;left:50%;right:50%;bottom:-7px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--purple),var(--cyan));transition:left .22s ease,right .22s ease}
+nav a:hover:after{left:0;right:0}
+button svg,i, .btn svg,.mini svg{transition:transform .24s ease,filter .24s ease}
+button:hover svg,button:hover i,.btn:hover svg,.mini:hover svg{transform:translateY(-2px) rotate(-4deg);filter:drop-shadow(0 0 5px rgba(139,92,246,.35))}
+.pv-perf-low .hero-art>.floating{animation:pv80HeroFloat 9s ease-in-out infinite!important;filter:drop-shadow(0 0 12px rgba(139,92,246,.2))!important}
+.pv-perf-low .stats strong{animation:none!important}
+.pv-perf-low .card:before,.pv-perf-low .panel:before{display:none!important}
+.pv-perf-low .btn:after,.pv-perf-low .mini:after,.pv-perf-low .view-tab:after{display:none!important}
+.pv-perf-mid .hero-art>.floating{animation-duration:7.5s,7s}
+@media(hover:none){.btn:after,.mini:after,.view-tab:after{display:none!important}.card:hover .cover img{transform:none!important;filter:none!important}}
+@media(prefers-reduced-motion:reduce){.hero-art>.floating,.stats strong{animation:none!important}.btn:after,.mini:after,.view-tab:after{display:none!important}.card,.card .cover img,nav a,nav a:after{transition:none!important}}
+</style>
+
 </body></html>
