@@ -1406,6 +1406,7 @@ body.pv-perf-high .pv254-preview-box,body.pv-perf-high #pv254Preview{backdrop-fi
  let score=(cores>=8?3:cores>=6?2:cores>=4?1:0)+(ram>=8?3:ram>=4?2:ram>=2?1:0)+(screenScore>=1.5?1:0);
  if(/iPhone/i.test(ua))score+=1; if(/Android/i.test(ua)&&cores<=4)score-=1;
  let inferred=score>=5?'high':score>=3?'mid':'low';
+ if(/Xiaomi|Redmi|POCO/i.test(ua))inferred='low'; // Xiaomi/Redmi devices default to lightweight mode.
  // Short frame-pacing probe: supplements hardware hints, never identifies exact model with certainty.
  let frames=0,start=0,probeDone=false;function probe(t){if(!start)start=t;frames++;if(t-start<700){requestAnimationFrame(probe);return}probeDone=true;const fps=frames*1000/(t-start);if(fps<38&&inferred==='high')inferred='mid';if(fps<28)inferred='low';apply();}
  let adminFull=false;
