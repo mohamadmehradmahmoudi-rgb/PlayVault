@@ -1019,7 +1019,7 @@ async function pvSignUp(){try{pvInit();if(!pvSupabase){pvMsg('اتصال Supabas
 
 
 
-</script><div id="pvGoogleTranslate" style="display:none"></div><script src="https://translate.google.com/translate_a/element.js?cb=pvGoogleTranslateInit">
+</script><div id="pvGoogleTranslate" style="display:none"></div><script defer src="https://translate.google.com/translate_a/element.js?cb=pvGoogleTranslateInit">
 
 
 </script><script>
@@ -1674,7 +1674,7 @@ function hub(){if(document.getElementById('pv2622-hub'))return;let hero=document
 function profilePerf(){let panel=document.getElementById('pv2542-panel'),profile=document.getElementById('profileContent');if(panel&&profile&&!panel.classList.contains('pv2622-in-profile')){panel.classList.add('pv2622-in-profile');profile.appendChild(panel)}}
 function mascot(){let f=document.querySelector('.hero-art .floating');if(f&&!f.querySelector('svg'))f.innerHTML=svg('pad');}
 function init(){hub();mascot();profilePerf();let p=document.getElementById('profileContent');if(p&&!p.__pv2622watch){p.__pv2622watch=true;new MutationObserver(profilePerf).observe(p,{childList:true,subtree:true});}let admin=document.getElementById('pv23Admin');if(admin){admin.querySelectorAll('h2,h3').forEach(x=>{if(/مدیریت/.test(x.textContent)&&!x.previousElementSibling?.classList.contains('pv2622-sticker'))x.insertAdjacentHTML('beforebegin','<span class="pv2622-sticker">'+svg('star')+'</span>');});}}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();new MutationObserver(init).observe(document.body,{childList:true,subtree:true});setTimeout(init,800);setTimeout(init,1800);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();// V28.3.0: avoid a document-wide mutation observer for decorative initialization.setTimeout(init,800);setTimeout(init,1800);
 })();
 </script>
 <!-- END V26.3 -->
@@ -2279,6 +2279,13 @@ body.pv-perf-high #pv253-particles{opacity:.28!important}
  .card h3{font-size:14px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Low-tier GPU relief: keep colors and layout, remove expensive live backdrop compositing. */
+body.pv-perf-low *,body.pv-perf-low *::before,body.pv-perf-low *::after{
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+body.pv-perf-low .card .cover img,body.pv-perf-low .cover img{filter:none!important}
+body.pv-perf-low .card:hover .cover img{transform:none!important}
 </style>
 <script id="pv2810-device-profile">
 (()=>{const ua=navigator.userAgent||'';if(/Android|iPhone|iPad/i.test(ua))document.documentElement.classList.add('pv2810-mobile');})();
