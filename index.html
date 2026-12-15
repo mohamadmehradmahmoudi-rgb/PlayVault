@@ -2239,15 +2239,13 @@ body.light .top{background:rgba(255,255,255,.78)}
 .pv78-view-enter{animation:pv78ViewEnter .38s ease both}
 @keyframes pv78ViewEnter{from{opacity:.55;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .pv78-cursor-glow{position:fixed;z-index:0;left:0;top:0;width:280px;height:280px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(139,92,246,.11),rgba(56,189,248,.045) 35%,transparent 70%);transform:translate(-50%,-50%);opacity:0;transition:opacity .25s}
-.pv78-sound{position:fixed;z-index:12;left:14px;bottom:14px;border:1px solid #8b5cf655;background:#111827dd;color:#e9e7ff;border-radius:999px;padding:9px 13px;font:600 11px Vazirmatn,Tahoma,sans-serif;backdrop-filter:blur(12px);cursor:pointer;box-shadow:0 8px 25px #0004}
-.pv78-sound[aria-pressed="true"]{border-color:#23d5ab99;color:#9af3d9}
-body.light .pv78-sound{background:#ffffffdf;color:#31265a}
-@media(max-width:650px){.grid>.card:nth-child(8n+1){grid-column:auto}.pv78-cursor-glow{display:none}.hero:before{inset:2% 0}.pv78-sound{left:10px;bottom:10px}}
+
+@media(max-width:650px){.grid>.card:nth-child(8n+1){grid-column:auto}.pv78-cursor-glow{display:none}.hero:before{inset:2% 0}}
 @media(hover:none){.card{will-change:auto}}
 @media(prefers-reduced-motion:reduce){body{animation:none!important}.hero h1 span,.hero-art .floating{animation:none!important}.pv78-reveal{opacity:1;transform:none;transition:none}.pv78-cursor-glow{display:none!important}.card,.btn,.mini,.view-tab{transition:none!important}}
 </style>
 <div class="pv78-cursor-glow" id="pv78CursorGlow" aria-hidden="true"></div>
-<button class="pv78-sound" id="pv78Sound" type="button" aria-pressed="false" title="صدای تعاملی اختیاری">🔇 صدا خاموش</button>
+
 <script id="pv2780-immersive-script">
 (()=>{
  'use strict';
@@ -2283,15 +2281,64 @@ body.light .pv78-sound{background:#ffffffdf;color:#31265a}
  // Smooth transitions between existing in-page views; no routing or app logic is changed.
  const viewObserver=new MutationObserver(records=>records.forEach(rec=>{if(rec.type==='attributes'){const el=rec.target;if(el.matches?.('.view-pane.active,[data-view].active')){el.classList.remove('pv78-view-enter');void el.offsetWidth;el.classList.add('pv78-view-enter')}return}rec.addedNodes.forEach(node=>{if(node.nodeType!==1)return;if(node.matches?.('.view-pane.active,[data-view].active'))node.classList.add('pv78-view-enter');node.querySelectorAll?.('.view-pane.active,[data-view].active').forEach(el=>el.classList.add('pv78-view-enter'))})}));
  viewObserver.observe($('main')||body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
- // Optional, muted-by-default UI feedback using Web Audio only after explicit opt-in.
- const sound=$('#pv78Sound');let audio=null,enabled=false;
- const stored=(()=>{try{return localStorage.getItem('pv78-sound')==='on'}catch(_){return false}})();
- function ping(){if(!enabled)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=620;g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.025,audio.currentTime+.012);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.075);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.08)}catch(_){}}
- function setSound(v){enabled=!!v;if(sound){sound.setAttribute('aria-pressed',String(enabled));sound.textContent=enabled?'🔊 صدا روشن':'🔇 صدا خاموش'}try{localStorage.setItem('pv78-sound',enabled?'on':'off')}catch(_){}}
- if(sound){setSound(false);sound.addEventListener('click',()=>setSound(!enabled));if(stored){sound.title='برای فعال‌کردن صدا لمس کن؛ صدا فقط با اجازه تو پخش می‌شود.'}}
- document.addEventListener('click',e=>{if(e.target.closest('.btn,.mini,.view-tab,button'))ping()},{passive:true});
+ // Sound feedback stays available without a visible sound toggle. Browsers unlock audio on the first user gesture.
+ let audio=null,lastPing=0;
+ function ping(){try{const now=performance.now();if(now-lastPing<75)return;lastPing=now;audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.setValueAtTime(660,audio.currentTime);o.frequency.exponentialRampToValueAtTime(880,audio.currentTime+.045);g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.018,audio.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.065);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.07)}catch(_){}}
+ document.addEventListener('click',e=>{if(e.target.closest('.btn,.mini,.view-tab,button,[role=button]'))ping()},{passive:true});
  // Re-scan cards after existing catalog filters or page updates.
  const main=$('main');if(main)new MutationObserver(()=>{if(fine&&!reduced)$('.card:not([data-pv78-tilt])',main).forEach(card=>{card.dataset.pv78Tilt='1';card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateX('+(-y*3)+'deg) rotateY('+(x*3.5)+'deg) translateY(-3px)'});card.addEventListener('pointerleave',()=>card.style.transform='')})}).observe(main,{childList:true,subtree:true});
+})();
+</script>
+
+
+<!-- PlayVault V27.9 · depth, motion and visual polish -->
+<style id="pv2790-depth-polish">
+:root{--pv79-shadow:0 22px 55px rgba(0,0,0,.34),0 6px 18px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.09);--pv79-edge:rgba(193,170,255,.2);--pv79-cyan:rgba(35,213,235,.2)}
+body{perspective:1200px}
+main{isolation:isolate}
+.top,.panel,.admin,.stats,.about,.download-list,.pro-banner,.pvbot-hero,.pv242-account-hero{border:1px solid var(--pv79-edge);box-shadow:var(--pv79-shadow);background-image:linear-gradient(145deg,rgba(255,255,255,.055),transparent 42%)}
+.card{border:1px solid rgba(180,160,255,.18);box-shadow:0 18px 38px rgba(0,0,0,.3),0 5px 12px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.1);transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,border-color .32s}
+.card:hover{box-shadow:0 28px 60px rgba(0,0,0,.42),0 0 28px rgba(139,92,246,.16),inset 0 1px rgba(255,255,255,.16);border-color:rgba(174,145,255,.48)}
+.card .cover{transform:translateZ(18px);transform-style:preserve-3d}
+.card .cover img{backface-visibility:hidden}
+.btn,.mini,.view-tab{box-shadow:0 7px 18px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.16);transition:transform .22s ease,box-shadow .22s,border-color .22s}
+.btn:hover,.mini:hover,.view-tab:hover{box-shadow:0 12px 28px rgba(0,0,0,.25),0 0 22px rgba(139,92,246,.18),inset 0 1px rgba(255,255,255,.2)}
+button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:2px solid #23d5ab;outline-offset:3px}
+.hero{transform-style:preserve-3d}
+.hero-art{transform-style:preserve-3d;filter:drop-shadow(0 22px 35px rgba(0,0,0,.25))}
+.hero-art:before,.hero-art:after{content:"";position:absolute;pointer-events:none;border-radius:28%;transform-style:preserve-3d;z-index:-1}
+.hero-art:before{width:clamp(90px,13vw,170px);height:clamp(90px,13vw,170px);right:7%;top:5%;border:1px solid rgba(173,146,255,.35);background:linear-gradient(145deg,rgba(139,92,246,.17),rgba(35,213,235,.04));box-shadow:inset 0 0 35px rgba(139,92,246,.15),0 22px 45px rgba(0,0,0,.2);transform:rotateX(58deg) rotateZ(35deg);animation:pv79CubeFloat 10s ease-in-out infinite}
+.hero-art:after{width:clamp(45px,7vw,85px);height:clamp(45px,7vw,85px);left:6%;bottom:8%;border:1px solid rgba(35,213,235,.38);background:radial-gradient(circle at 30% 25%,#ffffff66,transparent 28%),linear-gradient(145deg,rgba(35,213,235,.22),rgba(139,92,246,.12));border-radius:50%;box-shadow:0 0 35px rgba(35,213,235,.2),inset -12px -12px 24px rgba(0,0,0,.22);animation:pv79OrbFloat 7s ease-in-out infinite}
+@keyframes pv79CubeFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -16px;rotate:12deg}}
+@keyframes pv79OrbFloat{0%,100%{translate:0 0;scale:1}50%{translate:0 -18px;scale:1.07}}
+.pv79-particle-field{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.pv79-particle-field i{position:absolute;width:3px;height:3px;border-radius:50%;background:#c9b8ff;box-shadow:0 0 12px 3px rgba(139,92,246,.55);opacity:.5;animation:pv79Drift var(--d,12s) linear infinite;left:var(--x,50%);top:110%}
+.pv79-particle-field i:nth-child(3n){background:#7debdc;box-shadow:0 0 12px 3px rgba(35,213,235,.45);width:2px;height:2px}
+@keyframes pv79Drift{to{transform:translate3d(var(--dx,25px),-125vh,0) scale(.3);opacity:0}}
+.hero h1,.section-head h2{ text-shadow:0 3px 0 rgba(0,0,0,.12),0 10px 28px rgba(0,0,0,.2)}
+.hero h1 span{filter:drop-shadow(0 0 18px rgba(139,92,246,.18))}
+.card .cover,.panel,.stats,.about,.pro-banner,.pvbot-hero{transform-style:preserve-3d}
+.card .cover:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(145deg,rgba(255,255,255,.12),transparent 36%,transparent 70%,rgba(139,92,246,.08));mix-blend-mode:screen;opacity:.65}
+.icon,svg,.nav-icon{transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .28s}
+a:hover .icon,button:hover .icon,.nav-item:hover svg,.view-tab:hover svg{transform:translateY(-2px) rotate(-5deg) scale(1.08);filter:drop-shadow(0 0 8px rgba(139,92,246,.45))}
+body.light .card,body.light .panel,body.light .stats,body.light .about{box-shadow:0 18px 42px rgba(40,50,90,.12),0 4px 12px rgba(40,50,90,.07),inset 0 1px rgba(255,255,255,.85)}
+@media(max-width:700px){.hero-art:before{opacity:.55}.hero-art:after{opacity:.65}.card{box-shadow:0 12px 26px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.08)}}
+@media(prefers-reduced-motion:reduce){.hero-art:before,.hero-art:after,.pv79-particle-field i{animation:none!important}.card,.btn,.mini,.view-tab,.icon,svg{transition:none!important}}
+</style>
+<script id="pv2790-depth-script">
+(()=>{'use strict';
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const hero=document.querySelector('.hero');
+if(hero&&!hero.querySelector('.pv79-particle-field')&&!reduced){
+ const field=document.createElement('div');field.className='pv79-particle-field';field.setAttribute('aria-hidden','true');
+ for(let i=0;i<18;i++){const p=document.createElement('i');p.style.setProperty('--x',(3+Math.random()*94)+'%');p.style.setProperty('--d',(9+Math.random()*15)+'s');p.style.setProperty('--dx',(-35+Math.random()*70)+'px');p.style.animationDelay=(-Math.random()*18)+'s';field.appendChild(p)}
+ hero.appendChild(field);
+}
+if(fine&&!reduced){
+ document.querySelectorAll('.card').forEach(card=>{if(card.dataset.pv79Depth)return;card.dataset.pv79Depth='1';card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.setProperty('--pv79-rx',(-y*4)+'deg');card.style.setProperty('--pv79-ry',(x*5)+'deg')},{passive:true})});
+}
+document.addEventListener('visibilitychange',()=>{document.body.classList.toggle('pv79-page-hidden',document.hidden)});
 })();
 </script>
 
