@@ -508,6 +508,158 @@ body>header.top .brand{flex-shrink:0!important}body>header.top .pv-nav{display:f
 @media(max-width:760px){#pv22CommunityMessages{overflow-x:hidden!important;max-height:unset!important;padding:4px!important}.pv2644-chat-row{padding:12px 4px!important}.pv2644-chat-main{width:calc(100% - 50px)}.pv2644-chat-meta{font-size:11px}.pv2646-msg-actions{min-width:105px}}
 </style>
 
+
+<style id="pv2770-premium-refresh">
+/* PlayVault V27.7.0 — premium visual refresh; presentation only, no feature or data-flow changes */
+:root{
+ --pv-surface:rgba(18,23,39,.84);
+ --pv-surface-raised:rgba(25,31,51,.92);
+ --pv-stroke:rgba(148,163,184,.16);
+ --pv-stroke-accent:rgba(139,92,246,.42);
+ --pv-glow:0 18px 55px rgba(2,6,23,.32);
+ --pv-radius-xl:26px;
+ --pv-radius-lg:20px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+ background:
+  radial-gradient(ellipse at 82% 4%,rgba(139,92,246,.13),transparent 34%),
+  radial-gradient(ellipse at 8% 38%,rgba(35,213,171,.07),transparent 30%),
+  linear-gradient(160deg,#080b14 0%,#0b1020 52%,#090d18 100%);
+ background-attachment:fixed;
+}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(148,163,184,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.055) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent 78%)}
+body>header.top{
+ background:rgba(9,13,25,.86)!important;
+ border:1px solid rgba(148,163,184,.12)!important;
+ border-right:1px solid rgba(139,92,246,.24)!important;
+ box-shadow:12px 0 48px rgba(0,0,0,.24)!important;
+ backdrop-filter:blur(24px) saturate(145%)!important;
+}
+.brand .logo{border-radius:16px!important;background:linear-gradient(145deg,#8b5cf6,#4f46e5 58%,#23d5ab)!important;box-shadow:0 8px 26px rgba(139,92,246,.32),inset 0 1px rgba(255,255,255,.32)!important}
+.brand b{letter-spacing:-.3px}
+.pv-nav{gap:7px!important}
+.pv-nav a{border:1px solid transparent!important;border-radius:15px!important;color:#cbd5e1!important;padding:10px 12px!important}
+.pv-nav a:hover,.pv-nav a.active{background:linear-gradient(105deg,rgba(139,92,246,.2),rgba(35,213,171,.07))!important;border-color:rgba(167,139,250,.27)!important;color:#fff!important;box-shadow:inset 0 1px rgba(255,255,255,.05),0 8px 24px rgba(0,0,0,.12)}
+.pv-nav a>span{box-shadow:inset 0 1px rgba(255,255,255,.15),0 5px 16px rgba(0,0,0,.16)!important}
+#userbar .mini,.pv-language select,.pv-bell{border-radius:13px!important}
+body>.hero{
+ position:relative;isolation:isolate;min-height:360px!important;
+ border:1px solid rgba(167,139,250,.19)!important;border-radius:30px!important;
+ background:radial-gradient(ellipse at 76% 18%,rgba(139,92,246,.2),transparent 38%),linear-gradient(115deg,rgba(19,26,45,.96),rgba(13,18,33,.88) 58%,rgba(17,35,43,.86))!important;
+ box-shadow:var(--pv-glow),inset 0 1px rgba(255,255,255,.055)!important;
+ overflow:hidden!important;
+}
+body>.hero:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.035),transparent 70%);opacity:.7}
+.hero h1{letter-spacing:-1.6px!important}
+.hero h1 span{background:linear-gradient(90deg,#c4b5fd 0%,#8b5cf6 42%,#23d5ab 100%)!important;background-clip:text!important}
+.hero .eyebrow,.pv24-kicker,.pv25-kicker{font-weight:900!important;letter-spacing:1.8px!important}
+.hero-art .floating{filter:drop-shadow(0 14px 28px rgba(139,92,246,.35))!important}
+.stats{
+ border:1px solid var(--pv-stroke)!important;border-radius:22px!important;
+ background:linear-gradient(120deg,rgba(20,27,45,.82),rgba(16,23,39,.78))!important;
+ box-shadow:0 14px 40px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.045)!important;
+ backdrop-filter:blur(16px)!important;
+}
+.stats div+div{border-right:1px solid var(--pv-stroke);padding-right:clamp(12px,3vw,34px)}
+.stats strong{font-size:clamp(16px,2vw,22px)!important;letter-spacing:-.4px}
+main{position:relative}
+.section-head{gap:14px;margin-bottom:12px}
+.section-head h2,main h2{letter-spacing:-.65px}
+.view-pane.active{animation:pv2770-enter .28s ease both!important}
+@keyframes pv2770-enter{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:none}}
+.panel,.about,.download-list,.pv24-plan,.pv24-feature-panel,.pv24-payment-panel,.pv24-orders{
+ border-color:var(--pv-stroke)!important;border-radius:var(--pv-radius-lg)!important;
+ background:linear-gradient(145deg,rgba(24,31,51,.91),rgba(14,20,35,.96))!important;
+ box-shadow:0 10px 34px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.035)!important;
+}
+.panel:hover,.about:hover,.download-list:hover{border-color:var(--pv-stroke-accent)!important;box-shadow:0 16px 42px rgba(0,0,0,.22),0 0 0 1px rgba(139,92,246,.08)!important}
+.card{
+ border:1px solid var(--pv-stroke)!important;border-radius:21px!important;
+ background:linear-gradient(160deg,#172139,#101727)!important;
+ box-shadow:0 9px 28px rgba(0,0,0,.2)!important;
+}
+.card:hover{border-color:rgba(139,92,246,.5)!important;box-shadow:0 18px 42px rgba(0,0,0,.27),0 0 24px rgba(139,92,246,.09)!important;transform:translateY(-3px)!important}
+.card .cover{background:linear-gradient(135deg,#29345a,#151d32)!important}
+.card .card-body{padding:17px!important}
+.card h3{letter-spacing:-.25px}
+.filters{gap:9px!important}
+.filters input,.filters select,input,textarea,select{
+ border-color:rgba(148,163,184,.2)!important;border-radius:13px!important;
+ background:rgba(10,15,28,.72)!important;color:var(--text)!important;
+}
+.filters input:focus,.filters select:focus,input:focus,textarea:focus,select:focus{
+ outline:none!important;border-color:rgba(167,139,250,.75)!important;
+ box-shadow:0 0 0 3px rgba(139,92,246,.14)!important;
+}
+.btn,.mini{border-radius:13px!important;font-weight:700!important}
+.btn.primary{background:linear-gradient(115deg,#8b5cf6,#6d52db 58%,#5272d9)!important;box-shadow:0 8px 22px rgba(109,82,219,.25)!important}
+.btn.ghost,.mini{background:rgba(30,38,59,.76)!important;border-color:rgba(148,163,184,.2)!important}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #a78bfa!important;outline-offset:3px!important}
+.pv24-hero{
+ border:1px solid rgba(167,139,250,.24)!important;border-radius:28px!important;
+ background:radial-gradient(ellipse at 88% 18%,rgba(139,92,246,.24),transparent 38%),linear-gradient(125deg,#1b1b35,#171b2c 60%,#102b31)!important;
+ box-shadow:0 20px 55px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.06)!important;
+}
+.pv24-plan{backdrop-filter:blur(12px)}
+.pv24-plan-featured{border-color:rgba(167,139,250,.62)!important;box-shadow:0 15px 40px rgba(139,92,246,.12)!important}
+.pv24-card-info{border-style:solid!important;border-color:rgba(139,92,246,.3)!important;border-radius:16px!important;background:linear-gradient(120deg,rgba(139,92,246,.12),rgba(35,213,171,.055))!important;padding:17px!important}
+.pv24-modal-box,.modal-box{border:1px solid rgba(167,139,250,.3)!important;border-radius:24px!important;background:linear-gradient(145deg,#171d30,#101522)!important;box-shadow:0 25px 90px rgba(0,0,0,.58)!important}
+.pv-login-screen{border-radius:26px!important;overflow:hidden}
+.pv-login-form{border-radius:22px!important}
+.pv61-dock{
+ border-color:rgba(167,139,250,.26)!important;
+ background:rgba(15,18,31,.86)!important;
+ box-shadow:0 18px 55px rgba(0,0,0,.45),inset 0 1px rgba(255,255,255,.08)!important;
+ backdrop-filter:blur(26px) saturate(155%)!important;
+}
+.pv61-dock-item{border-radius:16px!important;min-height:58px!important}
+.pv61-dock-item.is-active{background:linear-gradient(145deg,rgba(139,92,246,.24),rgba(35,213,171,.09))!important;box-shadow:inset 0 1px rgba(255,255,255,.08)!important;color:#d9ccff!important}
+.pv61-dock-item>span{border-radius:12px!important}
+.pv2645-bot-head{background:linear-gradient(110deg,#7048d8,#168f88)!important}
+#pv2645-floatbot-panel{border-color:rgba(167,139,250,.38)!important;box-shadow:0 25px 75px rgba(0,0,0,.52)!important}
+body.light{
+ background:radial-gradient(ellipse at 80% 0%,#e8e1ff 0,transparent 38%),linear-gradient(160deg,#f5f7ff,#edf2fb)!important;
+}
+body.light:before{opacity:.22;background-image:linear-gradient(rgba(71,85,105,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(71,85,105,.07) 1px,transparent 1px)}
+body.light>header.top{background:rgba(250,251,255,.9)!important;border-color:rgba(109,70,217,.16)!important;box-shadow:8px 0 35px rgba(45,55,90,.08)!important}
+body.light>.hero{background:radial-gradient(ellipse at 76% 18%,rgba(139,92,246,.14),transparent 38%),linear-gradient(115deg,#fff,#edf0ff 62%,#e9f8f5)!important;border-color:#d8d1f6!important}
+body.light .stats,body.light .panel,body.light .about,body.light .download-list,body.light .pv24-plan,body.light .pv24-feature-panel,body.light .pv24-payment-panel,body.light .pv24-orders{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(246,248,255,.98))!important;box-shadow:0 10px 30px rgba(50,65,100,.07),inset 0 1px #fff!important}
+body.light .card{background:linear-gradient(160deg,#fff,#f2f5ff)!important;box-shadow:0 8px 24px rgba(50,65,100,.09)!important}
+body.light .filters input,body.light .filters select,body.light input,body.light textarea,body.light select{background:#fff!important;color:#182236!important}
+body.light .pv61-dock{background:rgba(255,255,255,.9)!important;border-color:rgba(109,70,217,.2)!important;color:#182236!important;box-shadow:0 14px 40px rgba(50,65,100,.16)!important}
+@media(max-width:850px){
+ body>.hero{min-height:unset!important;padding:34px 22px!important;border-radius:23px!important}
+ .hero-art{width:clamp(110px,30vw,190px)!important;height:180px!important;flex:0 0 auto}
+ .hero-art .floating{font-size:clamp(55px,13vw,82px)!important}
+ .hero-art .o1{width:180px!important}.hero-art .o2{width:145px!important;height:145px!important}
+ .stats{margin-bottom:26px!important;padding:15px 9px!important;gap:7px!important}
+ .stats div+div{padding-right:9px!important}
+ .stats span{font-size:10px!important}
+ .pv61-dock{width:min(96%,500px)!important;bottom:max(8px,env(safe-area-inset-bottom))!important;padding:7px 8px!important;border-radius:21px!important}
+ .pv61-dock-item{font-size:10px!important;padding:6px 2px!important}
+ body{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
+}
+@media(max-width:520px){
+ body>.hero{gap:8px!important;padding:26px 16px!important}
+ .hero-art{width:104px!important;height:130px!important}
+ .hero-art .floating{font-size:54px!important}
+ .hero-art .o1{width:115px!important;height:58px!important}.hero-art .o2{width:100px!important;height:100px!important}
+ .hero h1{font-size:clamp(27px,8vw,38px)!important;line-height:1.3!important}
+ .hero p{font-size:12px!important;line-height:1.8!important}
+ .hero .hero-actions{display:flex;flex-wrap:wrap;gap:8px}
+ .hero .btn{padding:10px 13px!important;font-size:12px!important}
+ .stats strong{font-size:14px!important}
+ .stats span{font-size:9px!important}
+ .pv61-dock-item>span{width:28px!important;height:28px!important;flex-basis:28px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .view-pane.active,.panel,.card,.pv24-plan{animation:none!important;transition:none!important}
+ .card:hover,.panel:hover,.btn:hover,.mini:hover{transform:none!important}
+}
+</style>
+
 </head><body>
 <header class="top"><div class="brand"><span class="logo">PV</span><div><b>PlayVault</b><small>دنیای کشف بازی</small></div></div><button id="pvSidebarToggle" class="mini pv-sidebar-toggle" type="button" aria-label="جمع یا باز کردن منو" aria-expanded="true" onclick="pvToggleSidebar()">☰</button><nav class="pv-nav" id="pvSidebarNav"><a aria-label="لاگین" href="#login" onclick="showView('login')"><span>🔐</span><b>لاگین</b></a><a aria-label="کتابخانه" href="#catalog" onclick="showView('catalog')"><span>🎮</span><b>کتابخانه</b></a><a aria-label="حساب من" href="#profile" onclick="showView('profile')"><span>👤</span><b>حساب من</b></a><a aria-label="PlayVault Plus" href="#plus" onclick="showView('plus')"><span>✦</span><b>PlayVault Plus</b></a><a aria-label="اعلان‌ها" href="#notifications" onclick="showView('notifications')"><span>🔔</span><b>اعلان‌ها</b></a><a aria-label="انجمن" href="#community" onclick="showView('community')"><span>🌐</span><b>انجمن</b></a><a aria-label="بات تحلیل متن" href="#moderationBot" onclick="showView('moderationBot')"><span>🤖</span><b>بات تحلیل متن</b></a><a aria-label="پیام خصوصی" href="#dm" onclick="showView('dm')"><span>✉️</span><b>پیام خصوصی</b></a><a href="#pv23Admin" id="pvSidebarAdmin" class="hidden" onclick="showView('pv23Admin')"><span>🛡️</span><b>مدیریت</b></a><a aria-label="درباره" href="#about" onclick="showView('about')"><span>ℹ️</span><b>درباره</b></a></nav><div class="pv-language"><label for="pvLang">🌐 زبان</label><select id="pvLang" aria-label="Select language"><option value="fa">فارسی</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="zh-CN">中文</option></select></div><div class="pv-bell-wrap"><button id="pvBell" class="pv-bell" type="button" aria-label="اعلان‌ها" onclick="pv21ToggleBell()">🔔<span id="pvBellCount" class="pv-bell-count"></span></button><div id="pvBellPanel" class="pv-bell-panel hidden"><div class="pv-bell-head"><b>اعلان‌ها</b><button class="mini" onclick="showView('notifications');pv21ToggleBell(false)">مشاهده همه</button></div><div id="pvBellPreview"></div></div></div><div id="userbar"></div></header>
 <section class="hero"><div><p class="eyebrow">PLAY • EXPLORE • REVIEW</p><h1>بازی بعدی‌ات را<br><span>پیدا کن.</span></h1><p>کشف، بررسی و دنبال‌کردن بازی‌ها در یک کتابخانه.</p><div class="hero-actions"><a class="btn primary" href="#catalog">کشف بازی‌ها</a><button class="btn ghost" id="loginOpen" onclick="showView('login')">ورود / ثبت‌نام</button></div></div><div class="hero-art"><div class="orbit o1"></div><div class="orbit o2"></div><div class="floating">🎮</div><div class="art-label">YOUR NEXT<br>ADVENTURE</div></div></section>
