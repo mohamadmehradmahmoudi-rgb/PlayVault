@@ -2252,20 +2252,20 @@ body.light .top{background:rgba(255,255,255,.78)}
  const root=document.documentElement,body=document.body;
  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const fine=window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches;
- const $=(s,r=document)=>r.querySelector(s),$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
  // Reveal content as it enters the viewport.
  if(!reduced&&'IntersectionObserver'in window){
    const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('pv78-visible');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -35px 0px'});
-   const reveal=()=>$('main section,main .section-head,main .stats,main .about,main .panel,main .grid>.card,main .pro-banner,main .pvbot-hero').forEach(el=>{if(!el.classList.contains('pv78-reveal')){el.classList.add('pv78-reveal');io.observe(el)}});
+   const reveal=()=>$$('main section,main .section-head,main .stats,main .about,main .panel,main .grid>.card,main .pro-banner,main .pvbot-hero').forEach(el=>{if(!el.classList.contains('pv78-reveal')){el.classList.add('pv78-reveal');io.observe(el)}});
    reveal();new MutationObserver(reveal).observe($('main')||body,{childList:true,subtree:true});
- }else{$('main section,main .section-head,main .about,main .panel,main .grid>.card').forEach(e=>e.classList.add('pv78-visible'))}
+ }else{$$('main section,main .section-head,main .about,main .panel,main .grid>.card').forEach(e=>e.classList.add('pv78-visible'))}
  // Lightweight cursor aura, restricted to desktop pointers.
  const glow=$('#pv78CursorGlow');
  if(fine&&!reduced&&glow){let raf=0,x=0,y=0;window.addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;if(!raf)raf=requestAnimationFrame(()=>{glow.style.left=x+'px';glow.style.top=y+'px';glow.style.opacity='.9';raf=0})},{passive:true});document.addEventListener('pointerleave',()=>glow.style.opacity='0')}
  // Subtle 3D tilt and magnetic response; never applies to touch screens.
  if(fine&&!reduced){
-   $('.card').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateX('+(-y*3.2)+'deg) rotateY('+(x*3.8)+'deg) translateY(-3px)'});card.addEventListener('pointerleave',()=>card.style.transform='')});
-   $('.btn.primary,.hero-actions .btn').forEach(btn=>{btn.addEventListener('pointermove',e=>{const r=btn.getBoundingClientRect();btn.style.transform='translate('+(e.clientX-r.left-r.width/2)*.035+'px,'+(e.clientY-r.top-r.height/2)*.045+'px)'});btn.addEventListener('pointerleave',()=>btn.style.transform='')});
+   $$('.card').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateX('+(-y*3.2)+'deg) rotateY('+(x*3.8)+'deg) translateY(-3px)'});card.addEventListener('pointerleave',()=>card.style.transform='')});
+   $$('.btn.primary,.hero-actions .btn').forEach(btn=>{btn.addEventListener('pointermove',e=>{const r=btn.getBoundingClientRect();btn.style.transform='translate('+(e.clientX-r.left-r.width/2)*.035+'px,'+(e.clientY-r.top-r.height/2)*.045+'px)'});btn.addEventListener('pointerleave',()=>btn.style.transform='')});
  }
  // Parallax hero, limited to a tiny movement and desktop.
  const hero=$('.hero');
@@ -2273,10 +2273,10 @@ body.light .top{background:rgba(255,255,255,.78)}
  // Animated numeric counters when visible; preserves non-numeric labels.
  if(!reduced&&'IntersectionObserver'in window){
    const counterIO=new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;counterIO.unobserve(el);const raw=el.textContent.trim(),m=raw.match(/^([\d,.]+)(.*)$/);if(!m)return;const target=Number(m[1].replace(/,/g,''));if(!Number.isFinite(target)||target===0)return;const suffix=m[2],start=performance.now(),duration=850;const tick=now=>{const p=Math.min(1,(now-start)/duration),v=Math.round(target*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString('en-US')+suffix;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.6});
-   $('.stats strong,.pv242-account-stats strong,.pv2643-scan-stats strong').forEach(el=>counterIO.observe(el));
+   $$('.stats strong,.pv242-account-stats strong,.pv2643-scan-stats strong').forEach(el=>counterIO.observe(el));
  }
  // Image skeleton -> ready state, without replacing existing lazy-loading behavior.
- const markImages=()=>$('.card .cover img').forEach(img=>{if(img.dataset.pv78Bound)return;img.dataset.pv78Bound='1';if(!img.complete)img.dataset.pv78Loading='1';const done=()=>{img.removeAttribute('data-pv78-loading');img.dataset.pv78Ready='1'};img.addEventListener('load',done,{once:true});img.addEventListener('error',()=>{img.removeAttribute('data-pv78-loading')},{once:true});if(img.complete&&img.naturalWidth)done()});
+ const markImages=()=>$$('.card .cover img').forEach(img=>{if(img.dataset.pv78Bound)return;img.dataset.pv78Bound='1';if(!img.complete)img.dataset.pv78Loading='1';const done=()=>{img.removeAttribute('data-pv78-loading');img.dataset.pv78Ready='1'};img.addEventListener('load',done,{once:true});img.addEventListener('error',()=>{img.removeAttribute('data-pv78-loading')},{once:true});if(img.complete&&img.naturalWidth)done()});
  markImages();new MutationObserver(markImages).observe($('main')||body,{childList:true,subtree:true});
  // Smooth transitions between existing in-page views; no routing or app logic is changed.
  const viewObserver=new MutationObserver(records=>records.forEach(rec=>{if(rec.type==='attributes'){const el=rec.target;if(el.matches?.('.view-pane.active,[data-view].active')){el.classList.remove('pv78-view-enter');void el.offsetWidth;el.classList.add('pv78-view-enter')}return}rec.addedNodes.forEach(node=>{if(node.nodeType!==1)return;if(node.matches?.('.view-pane.active,[data-view].active'))node.classList.add('pv78-view-enter');node.querySelectorAll?.('.view-pane.active,[data-view].active').forEach(el=>el.classList.add('pv78-view-enter'))})}));
@@ -2286,7 +2286,7 @@ body.light .top{background:rgba(255,255,255,.78)}
  function ping(){try{const now=performance.now();if(now-lastPing<75)return;lastPing=now;audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.setValueAtTime(660,audio.currentTime);o.frequency.exponentialRampToValueAtTime(880,audio.currentTime+.045);g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.018,audio.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.065);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.07)}catch(_){}}
  document.addEventListener('click',e=>{if(e.target.closest('.btn,.mini,.view-tab,button,[role=button]'))ping()},{passive:true});
  // Re-scan cards after existing catalog filters or page updates.
- const main=$('main');if(main)new MutationObserver(()=>{if(fine&&!reduced)$('.card:not([data-pv78-tilt])',main).forEach(card=>{card.dataset.pv78Tilt='1';card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateX('+(-y*3)+'deg) rotateY('+(x*3.5)+'deg) translateY(-3px)'});card.addEventListener('pointerleave',()=>card.style.transform='')})}).observe(main,{childList:true,subtree:true});
+ const main=$('main');if(main)new MutationObserver(()=>{if(fine&&!reduced)$$('.card:not([data-pv78-tilt])',main).forEach(card=>{card.dataset.pv78Tilt='1';card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateX('+(-y*3)+'deg) rotateY('+(x*3.5)+'deg) translateY(-3px)'});card.addEventListener('pointerleave',()=>card.style.transform='')})}).observe(main,{childList:true,subtree:true});
 })();
 </script>
 
