@@ -2844,4 +2844,75 @@ const original=window.showView;if(typeof original==='function'&&!window.__pv29Wr
 recommendations();window.pv29Checks();
 })();
 </script><div id="pvServerGameDetail" class="hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-label="صفحه کامل اطلاعات بازی"></div>
+
+<!-- PlayVault V29.0.10: enforced unified black-and-white glass design -->
+<style id="pv-monochrome-global-v2910">
+:root{
+ color-scheme:dark!important;
+ --bg:#050505!important;--panel:rgba(20,20,20,.82)!important;--panel2:rgba(31,31,31,.88)!important;
+ --line:#555!important;--text:#f7f7f7!important;--muted:#c2c2c2!important;
+ --purple:#fff!important;--cyan:#fff!important;--pink:#fff!important;
+ --pv-glow:0 12px 38px rgba(255,255,255,.07)!important;
+ --pv23-accent:#fff!important;--pv23-accent2:#d8d8d8!important;
+ --pv23-surface:rgba(18,18,18,.78)!important;
+}
+html{background:#050505!important;filter:grayscale(1)!important;color-scheme:dark!important}
+body,body.light{
+ background:#050505!important;color:#f5f5f5!important;
+ --bg:#050505!important;--panel:rgba(20,20,20,.82)!important;--panel2:rgba(31,31,31,.9)!important;
+ --line:#555!important;--text:#f5f5f5!important;--muted:#c2c2c2!important;
+ --purple:#fff!important;--cyan:#fff!important;--pink:#fff!important;
+ background-image:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.09),transparent 48%)!important;
+}
+body.light{color-scheme:dark!important}
+.top,.detail-toolbar{background:rgba(8,8,8,.88)!important;border-color:#555!important;color:#fff!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important}
+.card,.panel,.stats,.about,.admin,.download-list,.modal-box,.view-tab,.filters input,.filters select,
+.pvbot-hero,.pro-banner,.pv242-account-hero,.pv23-dm-layout>.panel,.pv-server-game,
+[class*="pv25"],[class*="pv26"],[class*="pv27"],[class*="pv28"],[class*="pv29"]{
+ color:#f5f5f5!important;background-color:rgba(19,19,19,.82)!important;
+ border-color:#555!important;box-shadow:0 12px 34px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.045)!important;
+}
+.card,.panel,.stats,.about,.admin,.download-list,.modal-box,.pro-banner,.pvbot-hero{
+ backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;
+}
+.hero,.hero-art,.cover,.orbit,.pvbot-orb{color:#fff!important}
+.hero{background:linear-gradient(135deg,#090909,#171717 55%,#080808)!important;border:1px solid #444!important}
+.cover,.pv-cover-fallback{background:linear-gradient(135deg,#252525,#090909)!important}
+.pro-banner,.pvbot-hero{background:linear-gradient(135deg,#101010,#242424 58%,#090909)!important;border-color:#666!important}
+.pro-banner h2,.hero h1 span,.eyebrow,.pvbot-kicker,.art-label{color:#fff!important;background:none!important;-webkit-text-fill-color:#fff!important}
+button,.btn,.mini,.view-tab,.tag,.device-chip,.price-tag,.pv-language select,
+.pv23-inbox button,.pv23-user-result,.pv23-message,.pv-server-card-open{
+ color:#f5f5f5!important;border-color:#666!important;
+}
+button.primary,.btn.primary,.view-tab.active,.filters #deviceFilter.active{
+ background:#f2f2f2!important;color:#080808!important;border:1px solid #fff!important;
+}
+button.ghost,.mini,.view-tab,.pv23-inbox button,.pv23-user-result{
+ background:rgba(28,28,28,.92)!important;color:#f5f5f5!important;
+}
+input,select,textarea,.pvbot-grid input,.pvbot-grid textarea,.modal input,#v18connect input{
+ background:#090909!important;color:#fff!important;border:1px solid #666!important;
+}
+input::placeholder,textarea::placeholder{color:#aaa!important}
+a,nav,nav a,nav a:hover,.muted,.card p,.hero p,footer,.brand small{color:#ddd!important}
+.rating,.price-tag.free,.warning{color:#eee!important}
+.warning{background:#242424!important;border:1px solid #777!important}
+.pv-message.mine{background:#292929!important;border-color:#888!important}
+.pv-message.theirs{background:#171717!important;border-color:#555!important}
+.logo,.floating,.pvbot-orb{background:linear-gradient(145deg,#f2f2f2,#555)!important;color:#080808!important;filter:grayscale(1)!important}
+svg,i,.icon,.emoji,[class*="icon"]{color:#f5f5f5!important}
+img,svg,video,canvas{filter:grayscale(1)!important}
+*{accent-color:#fff}
+*:focus-visible{outline:2px solid #fff!important;outline-offset:3px}
+::selection{background:#eee!important;color:#050505!important}
+hr{border-color:#555!important}
+footer{border-color:#444!important}
+body.light .top,body.light .detail-toolbar,body.light .panel,body.light .modal-box,body.light .card,
+body.light #v18connect,body.light #v18connect input,body.light #pvOnlineMsg{
+ background:#111!important;color:#fff!important;border-color:#555!important
+}
+body.light .pv23-message.mine{background:#292929!important;color:#fff!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
 </body></html>
