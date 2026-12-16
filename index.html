@@ -1028,22 +1028,9 @@ body .pv294-compact-card .pv254-card-actions button{min-width:0;padding:9px 7px;
 <div class="stats"><div><strong id="gameCount">—</strong><span>بازی در نمونه</span></div><div><strong>Community</strong><span>نظر و امتیاز</span></div><div><strong>Multi-platform</strong><span>PC • Console • Mobile</span></div></div>
 <main><section id="login" class="view-pane active"><div class="pv-login-screen"><div class="pv-login-brand"><div class="mark">🎮</div><span class="pv-login-tag">PLAYVAULT ACCOUNT</span><h1>به دنیای بازی‌ها<br><span>خوش آمدی.</span></h1><p>برای ورود به کتابخانه شخصی، ذخیره علاقه‌مندی‌ها، ثبت نقد و استفاده از امکانات انجمن، وارد حساب شو یا حساب جدید بساز.</p><p class="muted">حساب آنلاین PlayVault با ایمیل و رمز عبور مدیریت می‌شود.</p></div><div class="pv-login-form"><h2>ورود یا ساخت حساب</h2><p class="muted">اگر تازه واردی، نام نمایشی را هم وارد کن و ثبت‌نام را بزن.</p><label for="pvEmail">ایمیل</label><input id="pvEmail" type="email" autocomplete="email" placeholder="name@example.com"><label for="pvDisplay">نام نمایشی <span class="muted">(برای ثبت‌نام)</span></label><input id="pvDisplay" autocomplete="nickname" placeholder="نامی که دیگران می‌بینند"><label for="pvPassword">رمز عبور</label><input id="pvPassword" type="password" autocomplete="current-password" placeholder="حداقل ۸ کاراکتر"><div class="pv-login-actions"><button class="btn primary" type="button" onclick="pvSignIn()">ورود به حساب</button><button class="btn ghost" type="button" onclick="pvSignUp()">ساخت حساب جدید</button></div><p id="pvOnlineMsg" class="pv-login-note" role="status" aria-live="polite"></p><button class="mini" type="button" onclick="pvRequestPasswordReset()">فراموشی رمز عبور؟ ارسال لینک بازیابی</button><div id="pvPasswordRecoveryPanel" class="panel" hidden style="margin-top:12px"><h3>تنظیم رمز جدید</h3><label>رمز جدید<input id="pvRecoveryPassword" type="password" minlength="10" autocomplete="new-password" placeholder="حداقل ۱۰ کاراکتر"></label><button class="btn primary" type="button" onclick="pvCompletePasswordRecovery()">ذخیره رمز جدید</button><p id="pvRecoveryMsg" class="muted" role="status"></p></div></div></div></section><section class="about" id="pvSync"><h2>☁️ همگام‌سازی ابری </h2><p class="muted">پس از ورود به حساب آنلاین Supabase، علاقه‌مندی‌های محلی را با حساب ابری همگام کن. ساختار پایگاه دادهٔ PlayVault از قبل راه‌اندازی شده است؛ برای همگام‌سازی نیازی به اجرای فایل قدیمی Full_Setup.sql نیست.</p><button class="btn primary" onclick="pvCloudSync()">☁️ همگام‌سازی با ابر</button><p id="pvCloudMsg" class="muted" role="status"></p><p class="warning">در این نسخه، علاقه‌مندی‌ها با حساب آنلاین همگام می‌شوند و نقدهای ابری قابل دریافت‌اند. نقدهای محلی تا زمان فراهم‌شدن مسیر امن سمت سرور فقط روی همین دستگاه باقی می‌مانند. پنل مدیریت نیز فقط با نقش تأییدشده در دیتابیس فعال می‌شود.</p></section><section id="catalog" class="view-pane"><div class="section-head"><div><p class="eyebrow">LIBRARY</p><h2>کتابخانه بازی‌ها</h2><p class="muted">جست‌وجو و فیلتر بازی‌های نمونه</p></div></div><div class="filters"><input id="search" placeholder="نام بازی را جست‌وجو کن…"><select id="genre"><option value="">همه ژانرها</option></select><select id="platform"><option value="">همه پلتفرم‌ها</option><option>PC</option><option>PlayStation</option><option>Xbox</option><option>Switch</option><option>Android</option><option>iOS</option></select><button id="deviceFilter" class="mini" type="button">فقط دستگاه من</button><select id="sort"><option value="name">نام</option><option value="rating">امتیاز کاربران</option><option value="genre">ژانر</option></select></div><div class="panel pv-server-catalog" style="margin:14px 0"><div class="section-head"><div><p class="eyebrow">LIVE · SUPABASE</p><h3>کتابخانه سروری PlayVault</h3><p class="muted" id="pvServerCatalogStatus">در حال دریافت فهرست از سرور…</p></div><span class="device-chip">☁️ آنلاین</span></div><div id="pvServerGames" class="grid"></div></div><div class="muted" style="margin:18px 0 8px;font-size:13px">فهرست قدیمیِ تکمیلی تا پایان انتقال کامل اطلاعات از مرورگر به سرور:</div><div id="games" class="grid"></div></section>
 <section id="plus" class="view-pane">
-<div class="pv24-hero"><div class="pv24-orb pv24-orb-a"></div><div class="pv24-orb pv24-orb-b"></div><span class="pv24-kicker">PLAYVAULT PLUS · VERSION 24.6</span><h2>سطح بازی‌ات را <em>ارتقا بده</em> ✦</h2><p>ظاهر اختصاصی، امکانات بیشتر و تجربه‌ای ویژه در PlayVault.</p><div class="pv246-plus-status-wrap"><div class="pv24-status" id="pvPlusStatus">وضعیت حساب: در حال بررسی…</div><span class="pv246-plus-stamp">✦ MEMBER EXPERIENCE</span></div><div class="pv24-perks"><span>✦ نشان Plus</span><span>🎨 تم‌های اختصاصی</span><span>📊 آمار پیشرفته</span><span>🪄 شخصی‌سازی بیشتر</span></div></div>
+<div class="pv24-hero"><div class="pv24-orb pv24-orb-a"></div><div class="pv24-orb pv24-orb-b"></div><span class="pv24-kicker">PLAYVAULT PLUS · VERSION 24.6</span><h2>سطح بازی‌ات را <em>ارتقا بده</em> ✦</h2><p>امکانات بیشتر و تجربه‌ای یکپارچه در PlayVault.</p><div class="pv246-plus-status-wrap"><div class="pv24-status" id="pvPlusStatus">وضعیت حساب: در حال بررسی…</div><span class="pv246-plus-stamp">✦ MEMBER EXPERIENCE</span></div><div class="pv24-perks"><span>✦ نشان Plus</span><span>◐ ظاهر ثابت سیاه‌وسفید</span><span>📊 آمار پیشرفته</span><span>🪄 شخصی‌سازی بیشتر</span></div></div>
 
-<div id="pv25ThemeStudio" class="pv25-studio panel">
- <div class="pv25-studio-head"><div><span class="pv25-kicker">NEXUS THEME STUDIO</span><h2>فضای PlayVault را مال خودت کن ✦</h2><p class="muted">تم، پس‌زمینه، شدت نور و حرکت را تنظیم کن. تنظیمات ظاهری روی همین مرورگر ذخیره می‌شود.</p></div><span class="pv25-chip">PLUS EXPERIENCE</span></div>
- <div class="pv25-theme-grid" role="group" aria-label="انتخاب تم">
-  <button class="pv25-theme" data-theme="nexus" onclick="pv25SetTheme('nexus')"><i class="pv25-swatch nexus"></i><b>Nexus Purple</b><small>بنفش · فیروزه‌ای</small></button>
-  <button class="pv25-theme" data-theme="red" onclick="pv25SetTheme('red')"><i class="pv25-swatch red"></i><b>Cyber Red</b><small>قرمز · سایبر</small></button>
-  <button class="pv25-theme" data-theme="emerald" onclick="pv25SetTheme('emerald')"><i class="pv25-swatch emerald"></i><b>Emerald</b><small>سبز · دیجیتال</small></button>
-  <button class="pv25-theme" data-theme="arctic" onclick="pv25SetTheme('arctic')"><i class="pv25-swatch arctic"></i><b>Arctic</b><small>آبی · یخی</small></button>
-  <button class="pv25-theme" data-theme="gold" onclick="pv25SetTheme('gold')"><i class="pv25-swatch gold"></i><b>Gold Prestige</b><small>طلایی · لوکس</small></button>
-  <button class="pv25-theme" data-theme="stealth" onclick="pv25SetTheme('stealth')"><i class="pv25-swatch stealth"></i><b>Stealth</b><small>مینیمال · خاکستری</small></button>
- </div>
- <div class="pv25-controls"><label>پس‌زمینه <select id="pv25Bg" onchange="pv25SetBg(this.value)"><option value="nebula">Nebula — سحابی</option><option value="aurora">Aurora — شفق</option><option value="grid">Cyber Grid — شبکه</option><option value="embers">Particles — ذرات</option><option value="minimal">Minimal — آرام</option></select></label><label class="pv25-range">شدت افکت <input id="pv25Intensity" type="range" min="0" max="100" value="65" oninput="pv25Intensity(this.value)"><small id="pv25IntensityLabel">65%</small></label><button class="mini" onclick="pv25MotionToggle()" id="pv25MotionBtn">حرکت: روشن</button><button class="mini" onclick="pv25Reset()">بازنشانی تم</button></div>
- <div class="pv25-preview"><span class="pv25-preview-orb"></span><div><small>LIVE PREVIEW</small><h3>PlayVault <em>NEXUS</em></h3><p>یک فضای بازی؛ با امضای تو.</p></div><span class="pv25-preview-mark">✦</span></div>
-</div>
-
+<!-- Theme customization removed: PlayVault uses one fixed monochrome appearance. -->
 <div class="pv24-heading"><div><span class="pv-plus-kicker">CHOOSE YOUR PLAN</span><h2>پلن اشتراک</h2><p class="muted">قیمت‌ها پیشنهادی نسخه بتا هستند و مبلغ نهایی در سرور تعیین می‌شود.</p></div><span class="pv24-beta-chip">V24.6</span></div>
 <div class="pv24-plans">
 <article class="pv24-plan"><div class="pv24-plan-icon">⚡</div><h3>یک ماهه</h3><div class="pv24-price">۴۹٬۰۰۰ <small>تومان</small></div><p>برای شروع تجربه Plus</p><button class="btn ghost wide" onclick="pv24CreateOrder('m1')">انتخاب پلن</button></article>
@@ -1051,7 +1038,7 @@ body .pv294-compact-card .pv254-card-actions button{min-width:0;padding:9px 7px;
 <article class="pv24-plan"><div class="pv24-plan-icon">🚀</div><h3>شش ماهه</h3><div class="pv24-price">۲۲۹٬۰۰۰ <small>تومان</small></div><p>ارزش بیشتر در بلندمدت</p><button class="btn ghost wide" onclick="pv24CreateOrder('m6')">انتخاب پلن</button></article>
 <article class="pv24-plan"><div class="pv24-plan-icon">👑</div><h3>یک ساله</h3><div class="pv24-price">۳۹۹٬۰۰۰ <small>تومان</small></div><p>تجربه کامل سالانه</p><button class="btn ghost wide" onclick="pv24CreateOrder('y1')">انتخاب پلن</button></article>
 </div>
-<div class="pv24-columns"><article class="panel pv24-feature-panel"><h3>✦ امکانات Plus</h3><div class="pv24-feature-list"><div><b>🎨 ظاهر اختصاصی</b><span>تم‌ها و رنگ‌های ویژه پروفایل</span></div><div><b>🏷️ نشان Plus</b><span>نشان ویژه در پروفایل کاربری</span></div><div><b>📈 آمار پیشرفته</b><span>نمایش جزئیات بیشتر از فعالیت‌ها</span></div><div><b>🪄 شخصی‌سازی</b><span>گزینه‌های بیشتر برای ظاهر حساب</span></div></div><p class="muted">این موارد در بتا معرفی شده‌اند؛ قفل‌گذاری واقعی امکانات تا تکمیل پیاده‌سازی هر قابلیت فعال نمی‌شود.</p></article>
+<div class="pv24-columns"><article class="panel pv24-feature-panel"><h3>✦ امکانات Plus</h3><div class="pv24-feature-list"><div><b>◐ طراحی یکپارچه</b><span>ظاهر ثابت مشکی عمیق و سفید خالص در تمام بخش‌ها</span></div><div><b>🏷️ نشان Plus</b><span>نشان ویژه در پروفایل کاربری</span></div><div><b>📈 آمار پیشرفته</b><span>نمایش جزئیات بیشتر از فعالیت‌ها</span></div><div><b>🪄 تجربه یکپارچه</b><span>نمایش هماهنگ در تمام بخش‌های سایت</span></div></div><p class="muted">این موارد در بتا معرفی شده‌اند؛ قفل‌گذاری واقعی امکانات تا تکمیل پیاده‌سازی هر قابلیت فعال نمی‌شود.</p></article>
 <article class="panel pv24-payment-panel"><h3>💳 روش پرداخت بتا</h3><div id="pv24PaySettings" class="pv24-card-info">اطلاعات مقصد پرداخت فقط پس از ایجاد سفارش و در بازه پرداخت نمایش داده می‌شود.</div><p class="muted">پس از ثبت سفارش، انتقال کارت‌به‌کارت و ارسال رسید انجام می‌شود. عکس رسید به‌تنهایی اثبات پرداخت نیست و سفارش تا بررسی معتبر در انتظار می‌ماند.</p></article></div>
 <div class="panel pv24-orders"><div class="pv24-order-head"><div><h3>📦 سفارش‌های من</h3><p class="muted">وضعیت پرداخت و اشتراک‌های ثبت‌شده</p></div><button class="mini" onclick="pv24LoadMyOrders()">↻ تازه‌سازی</button></div><div id="pv24MyOrders" class="muted">برای مشاهده سفارش‌ها وارد حساب آنلاین شو.</div></div>
 <div id="pv24OrderModal" class="modal hidden"><div class="modal-box pv24-modal-box"><button class="close" onclick="pv24CloseOrder()">×</button><span class="pv24-kicker">SECURE ORDER</span><h2>تکمیل سفارش Plus</h2><div id="pv24OrderDetails"></div><div id="pv24OrderPayInfo" class="pv24-card-info">پس از ایجاد سفارش، اطلاعات پرداخت نمایش داده می‌شود.</div><label>کد پیگیری بانکی<input id="pv24Tracking" maxlength="80" placeholder="کد پیگیری درج‌شده در رسید"></label><label>تصویر رسید پرداخت<input id="pv24Proof" type="file" accept="image/png,image/jpeg,image/webp"></label><p class="muted">تصویر باید مربوط به همین سفارش باشد. اطلاعات حساس کارت یا رمز را در تصویر ارسال نکن.</p><button class="btn primary wide" id="pv24SubmitProof" onclick="pv24SubmitProof()">ارسال رسید برای بررسی</button><p id="pv24OrderMsg" class="muted" role="status"></p></div></div>
@@ -1064,7 +1051,7 @@ body .pv294-compact-card .pv254-card-actions button{min-width:0;padding:9px 7px;
 <article class="panel"><h3>📜 گزارش فعالیت مدیران</h3><p class="muted">ثبت و مشاهده رویدادهای حساس مدیریتی و پرداخت.</p><button class="mini" type="button" onclick="pv24AdminLoadAudit()">بارگذاری گزارش‌ها</button><div id="pv24AdminAuditList" class="muted">برای مشاهده گزارش‌ها، دسترسی مدیر لازم است.</div></article>
 <article class="panel pv24-admin-card"><h3>💎 سفارش‌های Plus</h3><p class="muted">رسیدها و سفارش‌های منتظر بررسی. تأیید فقط با تطبیق تراکنش واقعی انجام شود.</p><button class="mini" onclick="pv24AdminLoadOrders()">بارگذاری سفارش‌ها</button><div id="pv24AdminOrders" class="muted">برای مشاهده، پنل مدیر باید از Supabase تأیید شده باشد.</div></article></div><article class="panel"><h3>🔐 رمز ورود سریع (محلی)</h3><p class="muted">این رمز فقط برای میان‌بر همین مرورگر است؛ نقش مدیر همچنان باید توسط Supabase تأیید شود.</p><label>رمز میان‌بر جدید<input id="pv245LocalAdminPin" type="password" autocomplete="new-password" maxlength="64"></label><button class="mini" onclick="pv245SetLocalPin()">ذخیره رمز محلی</button><p id="pv245LocalPinMsg" class="muted"></p></article><p id="pv23AdminStatus" class="muted" role="status"></p></section>
 <section id="notifications" class="view-pane"><div class="section-head"><div><p class="eyebrow">NOTIFICATIONS</p><h2>🔔 مرکز اعلان‌ها</h2><p class="muted">اعلان‌های محلی و پیام‌های سیستم در این نسخه</p></div><button class="mini" onclick="pv20MarkAllRead()">خواندن همه</button></div><div class="panel" id="pv20NotifList"></div></section><section id="downloads" class="view-pane"><div class="section-head"><div><p class="eyebrow">HISTORY</p><h2>دانلودهای من</h2><p class="muted">موارد ثبت‌شده در این نمونه پس از ۷ روز حذف می‌شوند.</p></div></div><div id="downloadList" class="download-list"></div></section>
-<section id="profile" class="view-pane"><div class="section-head"><div><p class="eyebrow">ACCOUNT</p><h2>حساب و تنظیمات</h2></div></div><div class="panel" style="margin-bottom:14px"><h3>دسترسی سریع</h3><div class="card-actions"><button class="btn ghost" onclick="showView('favorites')">❤️ علاقه‌مندی‌های من</button><button class="btn ghost" onclick="showView('downloads')">⬇️ دانلودهای من</button></div><button id="themeToggleProfile" class="mini" type="button" onclick="toggleTheme()" style="margin-top:10px">☀️ تم روشن</button></div><div id="profileContent" class="panel"><p>برای دیدن تنظیمات وارد حساب شو.</p><button class="btn primary" onclick="openAuth()">ورود / ثبت‌نام</button></div></section><section id="about" class="about view-pane"><h2>درباره PlayVault</h2><div class="panel"><h3>🔐 امنیت حساب</h3><ul><li>ورود و ثبت‌نام فقط از طریق Supabase Auth انجام می‌شود.</li><li>رمز عبور در localStorage ذخیره نمی‌شود.</li><li>اطلاعات نمایشی و تنظیمات محلی از اعتبارنامه‌های ورود جدا هستند.</li><li>سطح دسترسی مدیر باید از دیتابیس تأیید شود.</li></ul><p class="warning">امنیت نهایی به اجرای فایل SQL همراه نسخه و فعال بودن سیاست‌های RLS در Supabase وابسته است. این فایل به‌تنهایی تنظیمات سرور را تغییر نمی‌دهد.</p></div><div class="panel" style="margin:16px 0"><h3>پشتیبان اطلاعات</h3><p class="muted">برای جلوگیری از گم‌شدن اطلاعات در مرورگرهای موبایل، هر از گاهی از حساب، علاقه‌مندی‌ها و نظرها فایل پشتیبان بگیر و آن را در جای امن نگه دار.</p><button class="btn primary" onclick="exportBackup()">دانلود پشتیبان</button> <label class="mini" style="display:inline-block;padding:10px">بازیابی پشتیبان<input type="file" accept="application/json" onchange="importBackup(this)" style="display:block;max-width:100%"></label></div><div class="panel" style="margin:16px 0"><h3>🎮 درباره PlayVault</h3><p>PlayVault یک کتابخانه و مرکز کشف بازی برای رایانه، اندروید، iPhone، iPad و کنسول‌هاست. هدف ما این است که کاربران بازی‌ها را جست‌وجو و مقایسه کنند، اطلاعات پلتفرم و قیمت را ببینند، به منابع رسمی سازندگان برسند و در صورت وجود مجوز توزیع، فایل بازی را مستقیم از سرور PlayVault دریافت کنند.</p><p>اطلاعات بازی‌ها باید همراه منبع معتبر و تاریخ بررسی قیمت نگهداری شوند. تا زمانی که مجوز میزبانی یک فایل به‌صورت روشن تأیید نشده باشد، PlayVault فقط لینک رسمی بازی را نمایش می‌دهد و فایل غیررسمی یا کرک‌شده منتشر نمی‌کند.</p><p>نسخه فعلی در حال انتقال تدریجی از کاتالوگ قدیمی مرورگر به دیتابیس Supabase است. اطلاعات حساب و امکانات مختلف هنوز به‌طور کامل از ذخیره‌سازی محلی مهاجرت نکرده‌اند؛ بنابراین این نسخه را نباید «کاملاً سروری» دانست.</p></div><div class="panel" style="margin:16px 0"><h3>☁️ سرور، حریم خصوصی و دانلود</h3><p>اطلاعات اصلی بازی‌ها در دیتابیس PlayVault نگهداری می‌شود. فایل‌های مجاز در فضای خصوصی سرور قرار می‌گیرند و دسترسی به آن‌ها با وضعیت حساب و اشتراک PRO کنترل می‌شود. فایل‌های تأییدنشده یا فاقد مجوز، قابل دانلود مستقیم نیستند.</p><p>در حالت آفلاین، نسخه ذخیره‌شده سایت و پوسته آن باز می‌شود؛ اما ورود، پرداخت، همگام‌سازی، دانلود و سایر عملیات اینترنتی تا زمان اتصال دوباره کار نمی‌کنند. اطلاعاتی که هنوز به سرور منتقل نشده‌اند ممکن است همچنان وابسته به همین مرورگر باشند.</p></div><div class="panel" style="margin:16px 0"><h3>📱 سازگاری</h3><p>رابط PlayVault برای نمایشگرهای دسکتاپ، گوشی‌های Android و iPhone، تبلت‌ها و iPad طراحی می‌شود. امکان نصب نسخه وب (PWA) به پشتیبانی مرورگر و سیستم‌عامل بستگی دارد.</p><span class="device-chip" id="deviceLabel">دستگاه شما</span></div><div class="panel" style="margin:16px 0"><h3>✉️ راه ارتباطی</h3><p>برای ارتباط عمومی و پشتیبانی PlayVault می‌توانید از ایمیل زیر استفاده کنید. لینک کانال تلگرام پس از ارائه و بررسی اضافه خواهد شد.</p><p><strong>ایمیل پشتیبانی:</strong> <a href="mailto:mohamadmehradmahmoudi@gmail.com">mohamadmehradmahmoudi@gmail.com</a></p></div><div class="pro-banner"><h2>PlayVault PRO ✦</h2><p>اشتراک PRO امکانات و دسترسی‌های ویژه PlayVault را فعال می‌کند. دسترسی به فایل‌های میزبانی‌شده فقط برای فایل‌هایی برقرار است که انتشارشان مجاز باشد؛ PRO مجوز دریافت نسخه غیرقانونی بازی‌های پولی نیست.</p></div></section>
+<section id="profile" class="view-pane"><div class="section-head"><div><p class="eyebrow">ACCOUNT</p><h2>حساب و تنظیمات</h2></div></div><div class="panel" style="margin-bottom:14px"><h3>دسترسی سریع</h3><div class="card-actions"><button class="btn ghost" onclick="showView('favorites')">❤️ علاقه‌مندی‌های من</button><button class="btn ghost" onclick="showView('downloads')">⬇️ دانلودهای من</button></div></div><div id="profileContent" class="panel"><p>برای دیدن تنظیمات وارد حساب شو.</p><button class="btn primary" onclick="openAuth()">ورود / ثبت‌نام</button></div></section><section id="about" class="about view-pane"><h2>درباره PlayVault</h2><div class="panel"><h3>🔐 امنیت حساب</h3><ul><li>ورود و ثبت‌نام فقط از طریق Supabase Auth انجام می‌شود.</li><li>رمز عبور در localStorage ذخیره نمی‌شود.</li><li>اطلاعات نمایشی و تنظیمات محلی از اعتبارنامه‌های ورود جدا هستند.</li><li>سطح دسترسی مدیر باید از دیتابیس تأیید شود.</li></ul><p class="warning">امنیت نهایی به اجرای فایل SQL همراه نسخه و فعال بودن سیاست‌های RLS در Supabase وابسته است. این فایل به‌تنهایی تنظیمات سرور را تغییر نمی‌دهد.</p></div><div class="panel" style="margin:16px 0"><h3>پشتیبان اطلاعات</h3><p class="muted">برای جلوگیری از گم‌شدن اطلاعات در مرورگرهای موبایل، هر از گاهی از حساب، علاقه‌مندی‌ها و نظرها فایل پشتیبان بگیر و آن را در جای امن نگه دار.</p><button class="btn primary" onclick="exportBackup()">دانلود پشتیبان</button> <label class="mini" style="display:inline-block;padding:10px">بازیابی پشتیبان<input type="file" accept="application/json" onchange="importBackup(this)" style="display:block;max-width:100%"></label></div><div class="panel" style="margin:16px 0"><h3>🎮 درباره PlayVault</h3><p>PlayVault یک کتابخانه و مرکز کشف بازی برای رایانه، اندروید، iPhone، iPad و کنسول‌هاست. هدف ما این است که کاربران بازی‌ها را جست‌وجو و مقایسه کنند، اطلاعات پلتفرم و قیمت را ببینند، به منابع رسمی سازندگان برسند و در صورت وجود مجوز توزیع، فایل بازی را مستقیم از سرور PlayVault دریافت کنند.</p><p>اطلاعات بازی‌ها باید همراه منبع معتبر و تاریخ بررسی قیمت نگهداری شوند. تا زمانی که مجوز میزبانی یک فایل به‌صورت روشن تأیید نشده باشد، PlayVault فقط لینک رسمی بازی را نمایش می‌دهد و فایل غیررسمی یا کرک‌شده منتشر نمی‌کند.</p><p>نسخه فعلی در حال انتقال تدریجی از کاتالوگ قدیمی مرورگر به دیتابیس Supabase است. اطلاعات حساب و امکانات مختلف هنوز به‌طور کامل از ذخیره‌سازی محلی مهاجرت نکرده‌اند؛ بنابراین این نسخه را نباید «کاملاً سروری» دانست.</p></div><div class="panel" style="margin:16px 0"><h3>☁️ سرور، حریم خصوصی و دانلود</h3><p>اطلاعات اصلی بازی‌ها در دیتابیس PlayVault نگهداری می‌شود. فایل‌های مجاز در فضای خصوصی سرور قرار می‌گیرند و دسترسی به آن‌ها با وضعیت حساب و اشتراک PRO کنترل می‌شود. فایل‌های تأییدنشده یا فاقد مجوز، قابل دانلود مستقیم نیستند.</p><p>در حالت آفلاین، نسخه ذخیره‌شده سایت و پوسته آن باز می‌شود؛ اما ورود، پرداخت، همگام‌سازی، دانلود و سایر عملیات اینترنتی تا زمان اتصال دوباره کار نمی‌کنند. اطلاعاتی که هنوز به سرور منتقل نشده‌اند ممکن است همچنان وابسته به همین مرورگر باشند.</p></div><div class="panel" style="margin:16px 0"><h3>📱 سازگاری</h3><p>رابط PlayVault برای نمایشگرهای دسکتاپ، گوشی‌های Android و iPhone، تبلت‌ها و iPad طراحی می‌شود. امکان نصب نسخه وب (PWA) به پشتیبانی مرورگر و سیستم‌عامل بستگی دارد.</p><span class="device-chip" id="deviceLabel">دستگاه شما</span></div><div class="panel" style="margin:16px 0"><h3>✉️ راه ارتباطی</h3><p>برای ارتباط عمومی و پشتیبانی PlayVault می‌توانید از ایمیل زیر استفاده کنید. لینک کانال تلگرام پس از ارائه و بررسی اضافه خواهد شد.</p><p><strong>ایمیل پشتیبانی:</strong> <a href="mailto:mohamadmehradmahmoudi@gmail.com">mohamadmehradmahmoudi@gmail.com</a></p></div><div class="pro-banner"><h2>PlayVault PRO ✦</h2><p>اشتراک PRO امکانات و دسترسی‌های ویژه PlayVault را فعال می‌کند. دسترسی به فایل‌های میزبانی‌شده فقط برای فایل‌هایی برقرار است که انتشارشان مجاز باشد؛ PRO مجوز دریافت نسخه غیرقانونی بازی‌های پولی نیست.</p></div></section>
 
 <section class="about" id="pv231Release"><h2>🚀 PlayVault  — Security & Core Rebuild</h2><p class="muted">بازسازی مسیر ورود، حذف اعتبارنامه‌های محلی، تأیید نقش مدیر از دیتابیس، جست‌وجوی کاربران و صندوق ورودی پیام‌ها، و تکمیل کنترل‌های مالکیت پست‌های انجمن.</p><div class="grid"><article class="panel"><h3>🔐 ورود امن‌تر</h3><p class="muted">ورود و ثبت‌نام فقط با Supabase Auth؛ رمزهای قدیمی از داده‌های محلی پاک می‌شوند.</p></article><article class="panel"><h3>✉️ پیام خصوصی</h3><p class="muted">جست‌وجوی نام کاربری و صندوق ورودی، با اتکا به پروفایل عمومی و RLS.</p></article><article class="panel"><h3>🌐 انجمن</h3><p class="muted">ویرایش و حذف پیام توسط نویسنده؛ سرور همچنان مجوز نهایی را کنترل می‌کند.</p></article><article class="panel"><h3>🛡️ پنل مدیریت</h3><p class="muted">نمایش پنل پس از بررسی نقش مدیر با RPC؛ عملیات حساس کاربر به Edge Function مدیریتی نیاز دارد.</p></article></div><p class="warning">برای فعال‌شدن پروفایل عمومی، صندوق ورودی، سیاست‌های RLS و مهاجرت Analytics، فایل SQL همراه  باید در Supabase اجرا شود. کد HTML به‌تنهایی دیتابیس را تغییر نمی‌دهد.</p></section><section class="about" id="pv221Release"><h2>🚀 PlayVault  — اصلاحات Beta</h2><p class="muted">این نسخه مسیر اتصال Community، DM، گزارش‌ها و آمار را یکپارچه‌تر می‌کند. قابلیت‌های سرور فقط پس از اجرای مهاجرت SQL و آزمون سیاست‌های RLS فعال می‌شوند.</p><div class="grid"><article class="panel"><h3>🔐 حریم خصوصی پیام‌ها</h3><p class="muted">پیام خصوصی باید فقط برای دو طرف گفتگو قابل خواندن باشد. برای جلوگیری از سوءاستفاده، محتوای DM به‌صورت خودکار و پنهانی پایش نمی‌شود.</p></article><article class="panel"><h3>🛡️ مدیریت با تأیید مدیر</h3><p class="muted">عملیات حساس مانند محدودیت و بن نیازمند نقش مدیر تأییدشده سمت سرور است؛ کنترل مرورگر به‌تنهایی کافی نیست.</p></article><article class="panel"><h3>📊 آمار با کمینه‌سازی داده</h3><p class="muted">طرح آمار بر شمارش بازدید صفحه و شناسه بازدیدکننده غیرمستقیم متکی است و IP را ذخیره نمی‌کند.</p></article></div></section>
 <section id="pv29Features" class="view-pane">
@@ -1097,10 +1084,10 @@ body .pv294-compact-card .pv254-card-actions button{min-width:0;padding:9px 7px;
 </div>
 <div class="pv29-split">
 <article class="pv29-panel"><h3>🔎 ذخیره فیلتر جست‌وجو</h3><input id="pv29SearchLabel" class="pv29-field" maxlength="50" placeholder="نام این جست‌وجو"><button class="btn primary" onclick="pv29SaveSearch()">ذخیره</button><div id="pv29Saved" class="pv29-list"></div></article>
-<article class="pv29-panel"><h3>♿ دسترس‌پذیری و ظاهر</h3><label class="pv29-check"><input id="pv29Contrast" type="checkbox" onchange="pv29A11y()"> کنتراست بیشتر</label><label class="pv29-check"><input id="pv29Large" type="checkbox" onchange="pv29A11y()"> متن بزرگ‌تر</label><label class="pv29-check"><input id="pv29Motion" type="checkbox" onchange="pv29A11y()"> کاهش حرکت</label><button class="mini" onclick="pv29Theme('purple')">بنفش</button> <button class="mini" onclick="pv29Theme('teal')">فیروزه‌ای</button> <button class="mini" onclick="pv29Theme('classic')">اصلی</button></article>
+<article class="pv29-panel"><h3>♿ دسترس‌پذیری و ظاهر</h3><label class="pv29-check"><input id="pv29Contrast" type="checkbox" onchange="pv29A11y()"> کنتراست بیشتر</label><label class="pv29-check"><input id="pv29Large" type="checkbox" onchange="pv29A11y()"> متن بزرگ‌تر</label><label class="pv29-check"><input id="pv29Motion" type="checkbox" onchange="pv29A11y()"> کاهش حرکت</label><span class="muted">ظاهر سایت ثابت است: مشکی عمیق و سفید خالص.</span></article>
 </div>
 <div class="pv29-panel pv29-admin-only"><h3>خطاهای فنی اخیر</h3><div id="pv29AdminErrors" class="pv29-list"></div></div>
-</section></main><footer class="pv-footer-stack"><span class="pv-footer-copy">PlayVault • Discover. Play. Connect. ©</span><a href="#about" onclick="showView('about')" style="color:inherit;text-decoration:none">ℹ️ درباره و راه ارتباطی</a><span class="pv-footer-contact">پشتیبانی: <a href="mailto:mohamadmehradmahmoudi@gmail.com">mohamadmehradmahmoudi@gmail.com</a> · لینک تلگرام به‌زودی</span><span class="pv-version-label">V29.0.9</span></footer>
+</section></main><footer class="pv-footer-stack"><span class="pv-footer-copy">PlayVault • Discover. Play. Connect. ©</span><a href="#about" onclick="showView('about')" style="color:inherit;text-decoration:none">ℹ️ درباره و راه ارتباطی</a><span class="pv-footer-contact">پشتیبانی: <a href="mailto:mohamadmehradmahmoudi@gmail.com">mohamadmehradmahmoudi@gmail.com</a> · لینک تلگرام به‌زودی</span><span class="pv-version-label">V29.0.11</span></footer>
 <!-- : legacy local-password modal removed; authentication uses Supabase Auth only. -->
 <div class="modal hidden" id="detail"><div class="modal-box detailbox"><div class="detail-toolbar"><button class="btn ghost" id="closeDetail">← بازگشت به کتابخانه</button><span class="detail-toolbar-title">جزئیات بازی</span></div><div id="detailContent"></div></div></div><div id="pv254Preview" class="hidden" role="dialog" aria-modal="true" aria-label="پیش‌نمایش بازی"><div class="pv254-preview-box"><div class="pv254-preview-head"><span>⚡ پیش‌نمایش سریع بازی</span><button class="mini" onclick="pv254ClosePreview()" aria-label="بستن">✕</button></div><div id="pv254PreviewContent" class="pv254-preview-content"></div></div></div>
 <script>const pvDevice=(()=>{let ua=navigator.userAgent||'',plat=navigator.userAgentData?.platform||navigator.platform||'';if(/Android/i.test(ua))return 'Android';if(/iPhone|iPod/i.test(ua))return 'iOS';if(/iPad/i.test(ua)||(/Mac/i.test(plat)&&navigator.maxTouchPoints>1))return 'iOS';if(/Windows|Win/i.test(ua+' '+plat)||/CrOS/i.test(ua)||/Macintosh|Mac OS/i.test(ua+' '+plat)||/Linux/i.test(ua+' '+plat))return 'PC';return 'Other'})()
@@ -1383,8 +1370,8 @@ function renderAdmin(){const tab=document.getElementById('adminTab');if(tab)tab.
 function showView(name){const logged=document.body.classList.contains('pv-authenticated');const publicViews=new Set(['login','about']);if(!logged&&!publicViews.has(name))return;if(logged&&name==='login')name='catalog';document.querySelectorAll('.view-pane').forEach(x=>x.classList.remove('active'));let el=document.getElementById(name);if(el)el.classList.add('active');document.querySelectorAll('.view-tab').forEach(b=>b.classList.toggle('active',(b.getAttribute('onclick')||'').includes("showView('"+name+"')")));if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}if(name==='community'&&typeof pv22LoadCommunity==='function')setTimeout(()=>pv22LoadCommunity(),80);if(logged&&typeof pv22Track==='function')pv22Track()}
 
 // v9 theme toggle: persists preference in this browser.
-function applyTheme(){let t=localStorage.getItem('pv_theme')||'dark';document.body.classList.toggle('light',t==='light');let label=t==='light'?'🌙 تم تاریک':'☀️ تم روشن';let b=document.getElementById('themeToggleProfile');if(b)b.textContent=label}
-function toggleTheme(){let next=document.body.classList.contains('light')?'dark':'light';localStorage.setItem('pv_theme',next);applyTheme()}applyTheme();
+function applyTheme(){document.body.classList.remove('light');document.documentElement.classList.remove('light');localStorage.setItem('pv_theme','dark');}
+function toggleTheme(){applyTheme();}applyTheme();
 
 //  multilingual: Google Translate widget (requires internet; translation quality is machine-generated).
 function pvGoogleTranslateInit(){if(window.google&&google.translate){new google.translate.TranslateElement({pageLanguage:'fa',includedLanguages:'fa,en,es,fr,de,zh-CN',autoDisplay:false},'pvGoogleTranslate');}}
@@ -2819,7 +2806,7 @@ let errN=0,last=0;
 function telemetry(type,msg){if(Date.now()-last<15000||errN>=8)return;last=Date.now();errN++;if($('pv29ErrorCount'))$('pv29ErrorCount').textContent=errN+' خطا در این نشست';if(!db())return;who().then(u=>u&&db().from('pv29_error_events').insert({user_id:u.id,category:type,message:String(msg).slice(0,500),page_path:location.pathname.slice(0,240)})).catch(()=>{})}
 addEventListener('error',e=>telemetry('client',e.message||'JavaScript error'));addEventListener('unhandledrejection',e=>telemetry('client',e.reason?.message||'Unhandled promise rejection'));
 window.pv29Backup=()=>typeof exportBackup==='function'?exportBackup():alert('ابزار پشتیبان‌گیری موجود نیست.');
-window.pv29Theme=x=>{document.documentElement.dataset.pv29=x;localStorage.setItem('pv29_theme',x)};
+window.pv29Theme=()=>{document.documentElement.dataset.pv29='monochrome';localStorage.removeItem('pv29_theme');};
 window.pv29A11y=()=>{document.body.classList.toggle('pv29-contrast',$('pv29Contrast').checked);document.body.classList.toggle('pv29-large',$('pv29Large').checked);document.body.classList.toggle('pv29-reduced',$('pv29Motion').checked);localStorage.setItem('pv29_a11y',JSON.stringify({c:$('pv29Contrast').checked,l:$('pv29Large').checked,m:$('pv29Motion').checked}))};
 function recommendations(){let games=[],f=[];try{games=allGames();f=userFav()}catch(_){}const chosen=games.filter(g=>f.includes(g.id));const rec=(chosen.length?games.filter(g=>!f.includes(g.id)&&chosen.some(x=>x.g===g.g)):games).slice(0,4);$('pv29Reco').innerHTML=rec.map(g=>'<div class="pv29-row"><b>'+esc(g.n)+'</b><button class="mini" onclick="detail('+Number(g.id)+')">جزئیات</button></div>').join('')||'برای پیشنهاد، بازی‌هایی را ذخیره کن.';let reviewsCount=0;try{reviewsCount=Object.values(reviews()).flat().filter(x=>x.user===current).length}catch(_){}const badges=[['❤️ اولین علاقه‌مندی',f.length>0],['⭐ اولین نقد',reviewsCount>0],['🎯 مجموعه‌دار',f.length>=5],['📝 منتقد فعال',reviewsCount>=3]];$('pv29Achievements').innerHTML=badges.map(x=>'<div class="pv29-row">'+x[0]+' <b>'+(x[1]?'✓':'🔒')+'</b></div>').join('')}
 async function news(){const {data,error}=await db().from('pv29_game_news').select('title,summary,category,source_url,published_at').eq('published',true).order('published_at',{ascending:false}).limit(12);if(error)throw error;$('pv29NewsList').innerHTML=(data||[]).map(x=>'<div class="pv29-row"><div><b>'+esc(x.title)+'</b><small>'+esc(x.category)+' · '+esc(x.summary)+'</small>'+(x.source_url?'<a target="_blank" rel="noopener noreferrer" href="'+esc(x.source_url)+'">منبع ↗</a>':'')+'</div></div>').join('')||'هنوز خبری منتشر نشده است.'}
@@ -2837,7 +2824,7 @@ async function leaderboard(){const {data,error}=await db().from('games').select(
 window.pv29Checks=async()=>{const out=$('pv29Tests'),r=[];const add=(n,ok)=>r.push('<div class="pv29-row">'+(ok?'✅ ':'⚠️ ')+n+'</div>');add('بخش‌های اصلی صفحه',!!$('catalog')&&!!$('profile')&&!!$('community'));add('کتابخانه محلی',typeof allGames==='function');add('کلاینت Supabase',!!db()?.auth);add('وضعیت شبکه',('onLine'in navigator));try{const {error}=await db().from('games').select('slug',{head:true,count:'exact'});add('خواندن بازی‌ها',!error)}catch(_){add('خواندن بازی‌ها',false)}try{const {error}=await db().from('pv29_feature_flags').select('flag_key').limit(1);add('جدول پرچم‌ها و RLS',!error)}catch(_){add('جدول پرچم‌ها و RLS',false)}out.innerHTML=r.join('')};
 window.pv29Ops=async()=>{try{if(!pv23ServerAdmin)throw Error('دسترسی مدیر تأیید نشده');const out=$('pv29OpsResult'),tables=['pv29_game_news','pv29_friend_requests','pv29_error_events'];const counts=await Promise.all(tables.map(async t=>{const {count,error}=await db().from(t).select('*',{count:'exact',head:true});if(error)throw error;return [t,count||0]}));out.innerHTML=counts.map(x=>'<div class="pv29-row">'+x[0]+' <b>'+x[1]+'</b></div>').join('');const {data,error}=await db().from('pv29_error_events').select('category,message,page_path,created_at').order('created_at',{ascending:false}).limit(15);if(error)throw error;$('pv29AdminErrors').innerHTML=(data||[]).map(x=>'<div class="pv29-row">'+esc(x.category)+' · '+esc(x.message)+'<small>'+esc(x.page_path)+'</small></div>').join('')||'خطایی ثبت نشده است.'}catch(e){$('pv29OpsResult').textContent=e.message}};
 window.pv29Load=async()=>{try{const u=await who();document.body.classList.toggle('pv29-admin',!!pv23ServerAdmin);say('حساب آنلاین متصل است؛ امکانات در حال تازه‌سازی.');recommendations();await Promise.all([news(),flags(),leaderboard(),requests(),saved()]);}catch(e){say('وضعیت: '+e.message);try{await Promise.all([news(),flags(),leaderboard()])}catch(_){}}$('pv29Network').textContent=navigator.onLine?'آنلاین':'آفلاین'};
-const pref=JSON.parse(localStorage.getItem('pv29_a11y')||'{}');$('pv29Contrast').checked=!!pref.c;$('pv29Large').checked=!!pref.l;$('pv29Motion').checked=!!pref.m;window.pv29A11y();window.pv29Theme(localStorage.getItem('pv29_theme')||'classic');
+const pref=JSON.parse(localStorage.getItem('pv29_a11y')||'{}');$('pv29Contrast').checked=!!pref.c;$('pv29Large').checked=!!pref.l;$('pv29Motion').checked=!!pref.m;window.pv29A11y();window.pv29Theme();
 addEventListener('online',()=>{$('pv29Network').textContent='آنلاین'});addEventListener('offline',()=>{$('pv29Network').textContent='آفلاین'});
 if(typeof pvAuthOnChange==='function')pvAuthOnChange(()=>{if($('pv29Features')?.classList.contains('active'))window.pv29Load()});
 const original=window.showView;if(typeof original==='function'&&!window.__pv29Wrapped){window.__pv29Wrapped=true;window.showView=function(name){original(name);if(name==='pv29Features')window.pv29Load()}}
@@ -2846,73 +2833,101 @@ recommendations();window.pv29Checks();
 </script><div id="pvServerGameDetail" class="hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-label="صفحه کامل اطلاعات بازی"></div>
 
 <!-- PlayVault V29.0.10: enforced unified black-and-white glass design -->
-<style id="pv-monochrome-global-v2910">
+
+
+
+<!-- V29.0.11: fixed deep-black / pure-white glass UI; game artwork remains in full color -->
+<style id="pv-fixed-monochrome-v2911">
 :root{
  color-scheme:dark!important;
- --bg:#050505!important;--panel:rgba(20,20,20,.82)!important;--panel2:rgba(31,31,31,.88)!important;
- --line:#555!important;--text:#f7f7f7!important;--muted:#c2c2c2!important;
+ --bg:#000!important;--panel:rgba(0,0,0,.82)!important;--panel2:rgba(0,0,0,.94)!important;
+ --line:#fff!important;--text:#fff!important;--muted:#fff!important;
  --purple:#fff!important;--cyan:#fff!important;--pink:#fff!important;
- --pv-glow:0 12px 38px rgba(255,255,255,.07)!important;
- --pv23-accent:#fff!important;--pv23-accent2:#d8d8d8!important;
- --pv23-surface:rgba(18,18,18,.78)!important;
+ --pv26-bg:#000!important;--pv26-bg2:#000!important;--pv26-panel:#000!important;--pv26-panel2:#000!important;
+ --pv26-border:#fff!important;--pv26-text:#fff!important;--pv26-muted:#fff!important;
+ --pv26-accent:#fff!important;--pv26-accent2:#fff!important;--pv26-glow:rgba(255,255,255,.12)!important;
+ --pv23-accent:#fff!important;--pv23-accent2:#fff!important;--pv23-surface:rgba(0,0,0,.88)!important;
 }
-html{background:#050505!important;filter:grayscale(1)!important;color-scheme:dark!important}
-body,body.light{
- background:#050505!important;color:#f5f5f5!important;
- --bg:#050505!important;--panel:rgba(20,20,20,.82)!important;--panel2:rgba(31,31,31,.9)!important;
- --line:#555!important;--text:#f5f5f5!important;--muted:#c2c2c2!important;
- --purple:#fff!important;--cyan:#fff!important;--pink:#fff!important;
- background-image:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.09),transparent 48%)!important;
+html,body,body.light{
+ background:#000!important;color:#fff!important;color-scheme:dark!important;
+ --bg:#000!important;--panel:rgba(0,0,0,.82)!important;--panel2:rgba(0,0,0,.94)!important;
+ --line:#fff!important;--text:#fff!important;--muted:#fff!important;
+ background-image:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.10),transparent 52%)!important;
 }
-body.light{color-scheme:dark!important}
-.top,.detail-toolbar{background:rgba(8,8,8,.88)!important;border-color:#555!important;color:#fff!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important}
+html{filter:none!important}
+body.light{background:#000!important;color:#fff!important}
+body:before{background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.08),transparent 55%)!important}
+body *:not(img):not(video):not(canvas){scrollbar-color:#fff #000}
+.top,.detail-toolbar,nav,.sidebar,.pv-sidebar,.bottom-nav{
+ background:rgba(0,0,0,.94)!important;color:#fff!important;border-color:#fff!important;
+ backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;
+}
 .card,.panel,.stats,.about,.admin,.download-list,.modal-box,.view-tab,.filters input,.filters select,
 .pvbot-hero,.pro-banner,.pv242-account-hero,.pv23-dm-layout>.panel,.pv-server-game,
 [class*="pv25"],[class*="pv26"],[class*="pv27"],[class*="pv28"],[class*="pv29"]{
- color:#f5f5f5!important;background-color:rgba(19,19,19,.82)!important;
- border-color:#555!important;box-shadow:0 12px 34px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.045)!important;
+ color:#fff!important;background:rgba(0,0,0,.84)!important;border-color:rgba(255,255,255,.72)!important;
+ box-shadow:0 12px 38px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.08)!important;
 }
 .card,.panel,.stats,.about,.admin,.download-list,.modal-box,.pro-banner,.pvbot-hero{
  backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;
 }
-.hero,.hero-art,.cover,.orbit,.pvbot-orb{color:#fff!important}
-.hero{background:linear-gradient(135deg,#090909,#171717 55%,#080808)!important;border:1px solid #444!important}
-.cover,.pv-cover-fallback{background:linear-gradient(135deg,#252525,#090909)!important}
-.pro-banner,.pvbot-hero{background:linear-gradient(135deg,#101010,#242424 58%,#090909)!important;border-color:#666!important}
-.pro-banner h2,.hero h1 span,.eyebrow,.pvbot-kicker,.art-label{color:#fff!important;background:none!important;-webkit-text-fill-color:#fff!important}
+.hero{background:linear-gradient(135deg,#000,#000 58%,#000)!important;color:#fff!important;border:1px solid #fff!important}
+.hero:before,.hero:after{background-color:rgba(255,255,255,.06)!important}
+.cover,.pv-cover-fallback{background:#000!important;border-color:#fff!important}
+.pro-banner,.pvbot-hero{background:linear-gradient(135deg,#000,#000 58%,#000)!important;border-color:#fff!important}
+h1,h2,h3,h4,h5,h6,p,span,small,label,strong,b,li,a,summary,legend,figcaption,
+.muted,.eyebrow,.pvbot-kicker,.art-label,.pv25-kicker,.pv-plus-kicker,.pv24-kicker{
+ color:#fff!important;
+}
+a:hover,button:hover{color:#fff!important}
 button,.btn,.mini,.view-tab,.tag,.device-chip,.price-tag,.pv-language select,
 .pv23-inbox button,.pv23-user-result,.pv23-message,.pv-server-card-open{
- color:#f5f5f5!important;border-color:#666!important;
+ color:#fff!important;border:1px solid #fff!important;background:#000!important;
 }
-button.primary,.btn.primary,.view-tab.active,.filters #deviceFilter.active{
- background:#f2f2f2!important;color:#080808!important;border:1px solid #fff!important;
+button.primary,.btn.primary,.view-tab.active{
+ background:#fff!important;color:#000!important;border:1px solid #fff!important;
 }
 button.ghost,.mini,.view-tab,.pv23-inbox button,.pv23-user-result{
- background:rgba(28,28,28,.92)!important;color:#f5f5f5!important;
+ background:rgba(0,0,0,.96)!important;color:#fff!important;
 }
 input,select,textarea,.pvbot-grid input,.pvbot-grid textarea,.modal input,#v18connect input{
- background:#090909!important;color:#fff!important;border:1px solid #666!important;
+ background:#000!important;color:#fff!important;border:1px solid #fff!important;
 }
-input::placeholder,textarea::placeholder{color:#aaa!important}
-a,nav,nav a,nav a:hover,.muted,.card p,.hero p,footer,.brand small{color:#ddd!important}
-.rating,.price-tag.free,.warning{color:#eee!important}
-.warning{background:#242424!important;border:1px solid #777!important}
-.pv-message.mine{background:#292929!important;border-color:#888!important}
-.pv-message.theirs{background:#171717!important;border-color:#555!important}
-.logo,.floating,.pvbot-orb{background:linear-gradient(145deg,#f2f2f2,#555)!important;color:#080808!important;filter:grayscale(1)!important}
-svg,i,.icon,.emoji,[class*="icon"]{color:#f5f5f5!important}
-img,svg,video,canvas{filter:grayscale(1)!important}
-*{accent-color:#fff}
+input::placeholder,textarea::placeholder{color:#fff!important;opacity:.72}
+svg,i,.icon,[class*="icon"]{color:#fff!important}
+svg{filter:grayscale(1)!important}
+img{filter:grayscale(1)!important}
+.cover img,.pv-server-cover img,.pv-server-card-open img,.game-image,.game-cover img,
+#games .cover img,#pvServerGames .cover img,#favGames .cover img{
+ filter:none!important;opacity:1!important;mix-blend-mode:normal!important;
+}
+.logo,.floating,.pvbot-orb{background:#fff!important;color:#000!important;filter:grayscale(1)!important}
+hr{border-color:#fff!important;opacity:.5}
 *:focus-visible{outline:2px solid #fff!important;outline-offset:3px}
-::selection{background:#eee!important;color:#050505!important}
-hr{border-color:#555!important}
-footer{border-color:#444!important}
-body.light .top,body.light .detail-toolbar,body.light .panel,body.light .modal-box,body.light .card,
-body.light #v18connect,body.light #v18connect input,body.light #pvOnlineMsg{
- background:#111!important;color:#fff!important;border-color:#555!important
-}
-body.light .pv23-message.mine{background:#292929!important;color:#fff!important}
+::selection{background:#fff!important;color:#000!important}
+.pv25-studio,.pv25-theme-grid,.pv25-controls,.pv25-preview,#themeToggleProfile{display:none!important}
+.pv24-perks [data-theme],.pv25-theme{display:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script id="pv-fixed-monochrome-lock">
+(()=>{'use strict';
+const lock=()=>{
+ document.documentElement.style.colorScheme='dark';
+ document.documentElement.style.filter='none';
+ document.documentElement.classList.remove('light');
+ document.body?.classList.remove('light');
+ try{localStorage.setItem('pv_theme','dark');localStorage.removeItem('pv29_theme');localStorage.removeItem('pv25_theme');}catch(_){}
+};
+lock();
+document.addEventListener('DOMContentLoaded',lock,{once:true});
+window.addEventListener('pageshow',lock);
+window.toggleTheme=lock;
+window.applyTheme=lock;
+window.pv25SetTheme=lock;
+window.pv25SetBg=lock;
+window.pv25Reset=lock;
+window.pv29Theme=lock;
+})();
+</script>
 
 </body></html>
