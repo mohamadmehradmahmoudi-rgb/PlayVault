@@ -15,7 +15,7 @@ jobs:
     if: ${{ github.event.workflow_run.conclusion == 'failure' }}
     runs-on: ubuntu-latest
     steps:
-      - name: Notify PlayVault about failed release automation
+      - name: Notify PlayVault admins about failed release automation
         env:
           PLAYVAULT_RELEASE_SECRET: ${{ secrets.PLAYVAULT_RELEASE_SECRET }}
           RUN_ID: ${{ github.event.workflow_run.id }}
@@ -33,7 +33,7 @@ jobs:
             '{event_key:$event_key,source:$source,title:$title,summary:$summary}' > alert.json
           curl --fail-with-body --silent --show-error \
             --request POST \
-            --url "https://cjtfzplxfbyqhqtwwjlv.supabase.co/functions/v1/playvault-broadcast-center" \
+            --url "https://cjtfzplxfbyqhqtwwjlv.supabase.co/functions/v1/playvault-security-alert" \
             --header "Content-Type: application/json" \
             --header "x-playvault-release-secret: $PLAYVAULT_RELEASE_SECRET" \
             --data-binary @alert.json
