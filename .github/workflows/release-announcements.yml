@@ -25,7 +25,8 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import json, os, pathlib, re, sys
+          import json, os, pathlib
+
           event = json.load(open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8"))
           release = event["release"]
           tag = release["tag_name"]
@@ -42,8 +43,8 @@ jobs:
               removed = data.get("features_removed", [])
               fixes = data.get("bug_fixes", [])
           else:
-              # Fallback: use only explicitly approved player-facing sections
-              # from the GitHub Release description. Other sections are ignored.
+              # Only approved player-facing sections are read. Backend,
+              # security and infrastructure sections are ignored.
               aliases = {
                   "summary": "summary", "خلاصه": "summary",
                   "visual changes": "visual", "تغییرات ظاهری": "visual",
@@ -54,24 +55,23 @@ jobs:
               buckets = {"summary": [], "visual": [], "added": [], "removed": [], "fixes": []}
               current = None
               for raw in (release.get("body") or "").splitlines():
-                  heading = re.match(r"^#{1,6}\\s+(.+?)\\s*#*\\s*$", raw.strip())
-                  if heading:
-                      current = aliases.get(heading.group(1).strip().casefold())
+                  stripped = raw.strip()
+                  if stripped.startswith("#"):
+                      heading = stripped.lstrip("#").strip().rstrip("#").strip().casefold()
+                      current = aliases.get(heading)
                       continue
-                  if current is None:
+                  if current is None or not stripped:
                       continue
-                  line = raw.strip()
-                  if not line:
-                      continue
-                  if line.startswith(("- ", "* ", "• ")):
-                      line = line[2:].strip()
+                  if stripped.startswith(("- ", "* ", "• ")):
+                      stripped = stripped[2:].strip()
                   elif current != "summary":
                       continue
-                  if line:
-                      buckets[current].append(line)
+                  if stripped:
+                      buckets[current].append(stripped)
               title = (release.get("name") or tag).strip()
               summary = " ".join(buckets["summary"])[:400]
-              visual, added, removed, fixes = buckets["visual"], buckets["added"], buckets["removed"], buckets["fixes"]
+              visual, added = buckets["visual"], buckets["added"]
+              removed, fixes = buckets["removed"], buckets["fixes"]
 
           def clean_list(value, field):
               if not isinstance(value, list) or len(value) > 10:
@@ -91,6 +91,7 @@ jobs:
           fixes = clean_list(fixes, "bug_fixes")
           if not summary and not any((visual, added, removed, fixes)):
               raise SystemExit("No approved player-facing release notes were found.")
+
           payload = {
               "version": tag,
               "title": title,
@@ -114,11 +115,7 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$RELEASE_SECRET" || { echo "Missing GitHub Actions secret PLAYVAULT_RELEASE_SECRET"; exit 1; }
-          HTTP_CODE=$(curl --silent --show-error --output response.json --write-out "%{http_code}" \\
-            -X POST "$SUPABASE_URL/functions/v1/playvault-release-announcer" \\
-            -H "Content-Type: application/json" \\
-            -H "x-playvault-release-secret: $RELEASE_SECRET" \\
-            --data-binary @release-payload.json)
+          HTTP_CODE=$(curl --silent --show-error --output response.json --write-out "%{http_code}" -X POST "$SUPABASE_URL/functions/v1/playvault-release-announcer" -H "Content-Type: application/json" -H "x-playvault-release-secret: $RELEASE_SECRET" --data-binary @release-payload.json)
           cat response.json
           case "$HTTP_CODE" in
             200) ;;
