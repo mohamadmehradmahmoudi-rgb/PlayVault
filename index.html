@@ -1718,10 +1718,10 @@ async function pv34MfaConfirmEnrollment(){
 }
 async function pv34AdminMfaGateAfterRole(roleOk){
  const tools=document.getElementById('pv34AdminTools'),gate=document.getElementById('pv34AdminMfaGate');
- if(!roleOk){if(tools)tools.hidden=true;if(gate)gate.hidden=true;return false;}
+ if(!roleOk){if(tools){tools.hidden=true;tools.style.display='none';}if(gate){gate.hidden=true;gate.style.display='none';}return false;}
  let ok=false;
  try{const {data,error}=await pvSupabase.auth.mfa.getAuthenticatorAssuranceLevel();if(error)throw error;ok=data?.currentLevel==='aal2';}catch(_){}
- if(tools)tools.hidden=!ok;if(gate)gate.hidden=ok;
+ if(tools){tools.hidden=!ok;tools.style.display=ok?'':'none';}if(gate){gate.hidden=ok;gate.style.display=ok?'none':'';}
  if(!ok){
   const text=document.getElementById('pv34AdminMfaText'),msg=document.getElementById('pv34AdminMfaMsg');
   const {data}=await pvSupabase.auth.mfa.listFactors().catch(()=>({data:null}));
