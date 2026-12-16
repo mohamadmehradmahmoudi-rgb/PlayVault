@@ -3108,6 +3108,11 @@ window.pvBroadcastSend=async function(){
  if(!Object.values(targets).some(Boolean)){out.textContent='حداقل یک مقصد را انتخاب کن.';return}
  if(!await pv23RefreshAdmin()){out.textContent='فقط مدیر تأییدشده می‌تواند اطلاعیه ارسال کند.';return}
  const kindLabels={news:'خبر',event:'جشنواره یا مسابقه',maintenance:'اطلاعیه فنی',security:'هشدار امنیتی'};
+ const finalTitle=({news:'📰 ',event:'🏆 ',maintenance:'🛠️ ',security:'🛡️ '}[kind]||'')+title;
+ const signature=JSON.stringify([finalTitle,body,targets]);
+ if(!window.__pvBroadcastPending||window.__pvBroadcastPending.signature!==signature){
+  window.__pvBroadcastPending={signature,id:crypto.randomUUID()};
+ }
  if(!confirm('این اطلاعیه به مقصدهای انتخاب‌شده ارسال شود؟\nنوع: '+(kindLabels[kind]||'اطلاعیه')+'\nعنوان: '+title))return;
  try{
   pvInit();
@@ -3117,13 +3122,14 @@ window.pvBroadcastSend=async function(){
   if(!token)throw Error('نشست مدیر معتبر نیست؛ دوباره وارد شو.');
   btn.disabled=true;out.textContent='در حال ارسال به مقصدهای انتخاب‌شده…';
   const {data,error}=await pvSupabase.functions.invoke('playvault-broadcast-center',{
-   body:{confirm:true,title:({news:'📰 ',event:'🏆 ',maintenance:'🛠️ ',security:'🛡️ '}[kind]||'')+title,body,targets},
+   body:{confirm:true,request_id:window.__pvBroadcastPending.id,title:finalTitle,body,targets},
    headers:{Authorization:'Bearer '+token}
   });
   if(error)throw error;
   if(!data?.ok)throw Error((data?.errors||[]).join('، ')||data?.error||'ارسال کامل نشد.');
   out.textContent='ارسال انجام شد. اعلان‌های سایت: '+data.site_notifications_sent+' · پیام خصوصی تلگرام: '+data.telegram_private_messages_sent+' · کانال: '+(data.channel_message_sent===true?'ارسال شد':data.channel_message_sent===false?'ناموفق':'انتخاب نشده');
   document.getElementById('pvBroadcastBody').value='';
+  window.__pvBroadcastPending=null;
  }catch(e){out.textContent='نتیجه ارسال کامل نیست: '+(e.message||'خطای نامشخص')+'. برای جلوگیری از پیام تکراری، بدون بررسی گزارش‌ها دوباره ارسال نکن.';}
  finally{btn.disabled=false}
 };
