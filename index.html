@@ -240,6 +240,16 @@ body.light #pv23UserResults .pv2645-search-result{background:#ffffff;color:#0000
 #pv2645-bot-input{flex:1;min-width:0;padding:10px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text)}
 #pv2645-bot-form button{padding:9px 13px;border:0;border-radius:11px;background:#000000;color:white;font-weight:700}
 #pv2645-bot-status{padding:0 12px 8px;color:var(--muted);font-size:11px}
+#pv2645-bot-messages{scroll-behavior:smooth;overscroll-behavior:contain}
+.pv2645-bot-msg{animation:pv2645ChatEnter .32s cubic-bezier(.2,.75,.25,1) both;transform-origin:bottom}
+@keyframes pv2645ChatEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.pv2645-bot-typing{display:flex;align-items:center;gap:9px;min-height:38px;color:var(--muted)}
+.pv2645-typing-dots{display:inline-flex;align-items:center;gap:3px}
+.pv2645-typing-dots i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.35;animation:pv2645TypingPulse 1s ease-in-out infinite}
+.pv2645-typing-dots i:nth-child(2){animation-delay:.15s}
+.pv2645-typing-dots i:nth-child(3){animation-delay:.3s}
+@keyframes pv2645TypingPulse{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.pv2645-bot-msg,.pv2645-typing-dots i{animation:none!important}#pv2645-bot-messages{scroll-behavior:auto}}
 @media(max-width:760px){#pv2645-floatbot-toggle{display:none!important}#pv2645-floatbot-panel{width:min(420px,calc(100vw - 20px));height:min(470px,calc(100dvh - 110px));bottom:calc(84px + env(safe-area-inset-bottom))!important}}
 </style>
 <style>
@@ -2445,11 +2455,13 @@ const deviceBtn=document.getElementById('deviceFilter');if(deviceBtn)deviceBtn.t
  document.body.appendChild(root);
  const panel=root.querySelector('#pv2645-floatbot-panel'),toggle=root.querySelector('#pv2645-floatbot-toggle'),messages=root.querySelector('#pv2645-bot-messages'),input=root.querySelector('#pv2645-bot-input'),status=root.querySelector('#pv2645-bot-status');
  let history=[];
- const add=(text,role='ai')=>{const el=document.createElement('div');el.className='pv2645-bot-msg '+role;el.textContent=String(text||'');messages.appendChild(el);messages.scrollTop=messages.scrollHeight;};
+ const scrollToLatest=()=>{requestAnimationFrame(()=>{const last=messages.lastElementChild;messages.scrollTo({top:messages.scrollHeight,behavior:'smooth'});if(last&&typeof last.scrollIntoView==='function')last.scrollIntoView({block:'end',behavior:'smooth'});});};
+ const add=(text,role='ai')=>{const el=document.createElement('div');el.className='pv2645-bot-msg '+role;el.textContent=String(text||'');messages.appendChild(el);scrollToLatest();if(typeof ResizeObserver==='function'){const ro=new ResizeObserver(()=>scrollToLatest());ro.observe(el);el.addEventListener('animationend',()=>ro.disconnect(),{once:true});}};
+ const showTyping=()=>{const el=document.createElement('div');el.className='pv2645-bot-msg ai pv2645-bot-typing';el.setAttribute('role','status');el.innerHTML='<span>مشاور در حال نوشتن</span><span class="pv2645-typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>';messages.appendChild(el);scrollToLatest();return el;};
  const open=(v)=>{panel.hidden=!v;toggle.setAttribute('aria-expanded',String(v));if(v)input.focus();};
  toggle.addEventListener('click',()=>open(panel.hidden));root.querySelector('#pv2645-bot-close').addEventListener('click',()=>open(false));const dockBot=document.getElementById('pv2646-dock-bot');if(dockBot)dockBot.addEventListener('click',()=>open(panel.hidden));
  root.querySelector('#pv2645-bot-form').addEventListener('submit',async e=>{
-  e.preventDefault();const q=input.value.trim();if(!q)return;input.value='';add(q,'user');history.push({role:'user',content:q});history=history.slice(-10);status.textContent='در حال دریافت پاسخ…';
+  e.preventDefault();const q=input.value.trim();if(!q)return;input.value='';add(q,'user');history.push({role:'user',content:q});history=history.slice(-10);status.textContent='در حال دریافت پاسخ…';const typing=showTyping();
   try{
    if(typeof pvInit==='function'&&!pvSupabase)pvInit();
    if(!pvSupabase)throw Error('اتصال Supabase در دسترس نیست.');
@@ -2462,6 +2474,7 @@ const deviceBtn=document.getElementById('deviceFilter');if(deviceBtn)deviceBtn.t
    if(typeof answer!=='string'||!answer.trim())throw Error('تابع playvault-ai پاسخ قابل‌خواندن برنگرداند.');
    add(answer,'ai');history.push({role:'assistant',content:answer});history=history.slice(-10);status.textContent='پاسخ از تابع هوش مصنوعی دریافت شد.';
   }catch(err){const m=err?.message||'خطای نامشخص';add('پاسخ دریافت نشد: '+m,'ai');status.textContent='بررسی کن تابع playvault-ai در Supabase با همین نام Deploy شده باشد.';}
+  finally{typing.remove();scrollToLatest();}
  });
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)open(false);});
 })();
